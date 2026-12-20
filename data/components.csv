@@ -1,0 +1,21 @@
+id,name,category,interface,price_gbp,keywords
+1,ESP32 DevKit,Microcontroller,WiFi Bluetooth,8.00,wireless robotics controller
+2,Arduino Uno,Microcontroller,USB,15.00,arduino controller beginner
+3,ESP32-C3 Mini,Microcontroller,WiFi Bluetooth,5.00,compact wireless portable
+4,SG90,Servo motor,PWM,3.00,servo robotic movement
+5,MG996R,Servo motor,PWM,9.00,servo torque robotics
+6,PCA9685,Motor controller,I2C,6.00,multiple servo driver
+7,MPU6050,Sensor,I2C,4.00,acceleration gyroscope motion
+8,TTP223,Sensor,Digital,1.50,touch capacitive button
+9,Flex Sensor,Sensor,Analog,10.00,finger bending glove
+10,SH1106 OLED,Display,I2C,6.00,screen display graphics
+11,SSD1306 OLED,Display,I2C,5.00,screen display compact
+12,HC-SR04,Sensor,Digital,3.00,distance ultrasonic obstacle
+13,DHT22,Sensor,Digital,5.00,temperature humidity weather
+14,Passive Buzzer,Audio,PWM,1.00,sound alarm buzzer
+15,Breadboard,Prototyping,None,4.00,prototype connections
+16,Jumper Wires,Prototyping,None,2.50,wiring connections
+17,Red LED,Lighting,None,0.20,light indicator
+18,Push Button,Input,Digital,0.50,switch button input
+19,Potentiometer,Input,Analog,1.00,adjustable control knob
+20,Photoresistor,Sensor,Analog,0.80,light brightness detection
