@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from pathlib import Path
 from recommendation import recommend_components
+from quantity import add_quantities, calculate_costs
 from matcher import find_projects, ai_recommend_components
 
 # ---------------- PAGE CONFIGURATION ----------------
@@ -154,7 +155,14 @@ elif page == "⚡ Project Builder":
         width="stretch"
     )
 
+    # Keep results visible when an edit triggers a Streamlit rerun.
+    request = (project, location, algorithm)
     if analyse:
+        st.session_state["last_request"] = request
+    elif st.session_state.get("last_request") != request:
+        st.session_state.pop("last_request", None)
+
+    if st.session_state.get("last_request") == request:
 
         if not project.strip():
             st.warning("Please describe your project.")
@@ -228,7 +236,28 @@ elif page == "⚡ Project Builder":
 
             else:
 
-                total = recommendations["price_gbp"].sum()
+                suggested = add_quantities(project, recommendations)
+                st.caption(
+                    "Edit Quantity to match your design. The robotic hand example assumes "
+                    "one servo and flex sensor per finger, five fingers by default, "
+                    "and two boards for a wireless glove. Other parts usually start at one."
+                )
+                edited = st.data_editor(
+                    suggested[["name", "quantity"]],
+                    disabled=["name"],
+                    hide_index=True,
+                    width="stretch",
+                    column_config={
+                        "name": "Component",
+                        "quantity": st.column_config.NumberColumn(
+                            "Quantity", min_value=0, max_value=999,
+                            step=1, required=True, format="%d"
+                        ),
+                    },
+                )
+                suggested["quantity"] = edited["quantity"]
+                recommendations = calculate_costs(suggested)
+                total = round(recommendations["subtotal"].sum(), 2)
 
                 col1, col2 = st.columns(2)
 
@@ -236,7 +265,7 @@ elif page == "⚡ Project Builder":
 
                     st.metric(
                         "Component types",
-                        len(recommendations)
+                        int((recommendations["quantity"] > 0).sum())
                     )
 
                 with col2:
@@ -248,13 +277,14 @@ elif page == "⚡ Project Builder":
 
                 st.dataframe(
                     recommendations[
-                        ["name", "category", "price_gbp"]
+                        ["name", "quantity", "price_gbp", "subtotal"]
                     ],
                     hide_index=True,
                     width="stretch",
                     column_config={
                         "name": "Component",
-                        "category": "Category",
+                        "quantity": "Qty",
+                        "subtotal": st.column_config.NumberColumn("Subtotal", format="£%.2f"),
                         "price_gbp": st.column_config.NumberColumn(
                             "Unit price",
                             format="£%.2f"
@@ -286,8 +316,8 @@ elif page == "⚡ Project Builder":
                     )
 
                 st.caption(
-                    "Example prices based on one unit per component. "
-                    "Quantities, inventory and electrical compatibility "
+                    "Example prices in GBP. Review suggested quantities. "
+                    "Inventory and electrical compatibility "
                     "have not yet been verified."
                 )
 # ---------------- COMPONENT CATALOGUE ----------------
