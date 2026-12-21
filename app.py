@@ -21,6 +21,59 @@ DATA_PATH = Path(__file__).parent / "data" / "components.csv"
 components = pd.read_csv(DATA_PATH)
 
 
+# ---------------- INVENTORY ----------------
+
+if "stock" not in st.session_state:
+    st.session_state.stock = {}
+
+
+def edit_stock(parts, key):
+    """Keep the editor's starting values fixed while Streamlit reruns."""
+    base_key = key + "_base"
+    if base_key not in st.session_state:
+        st.session_state[base_key] = st.session_state.stock.copy()
+
+    rows = parts.copy()
+    rows["owned"] = rows["id"].map(st.session_state[base_key]).fillna(0).astype(int)
+    columns = ["name", "owned"]
+    if "quantity" in rows:
+        columns.insert(1, "quantity")
+
+    edited = st.data_editor(
+        rows[columns],
+        key=key,
+        disabled=["name"],
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "name": "Component",
+            "quantity": st.column_config.NumberColumn(
+                "Required", min_value=0, max_value=999, step=1, required=True
+            ),
+            "owned": st.column_config.NumberColumn(
+                "Owned", min_value=0, max_value=999, step=1, required=True
+            ),
+        },
+    )
+    for column in columns[1:]:
+        rows[column] = edited[column].astype(int)
+
+    # Update only displayed components, keeping unrelated stock intact.
+    st.session_state.stock.update(zip(rows["id"], rows["owned"]))
+    return rows
+
+
+def shopping_list(parts):
+    full_price = calculate_costs(parts)["subtotal"].sum()
+    basket = parts.copy()
+    basket["quantity"] = (parts["quantity"] - parts["owned"]).clip(lower=0)
+    basket = calculate_costs(basket)
+    basket = basket[basket["quantity"] > 0]
+    total = round(basket["subtotal"].sum(), 2)
+    saved = round(full_price - total, 2)
+    return basket, total, saved
+
+
 # ---------------- SIDEBAR ----------------
 
 with st.sidebar:
@@ -46,6 +99,13 @@ with st.sidebar:
 
     st.caption("Version 0.1.0")
     st.caption("ForgeHacks 2026")
+
+
+if page != "🧰 My Inventory":
+    st.session_state.pop("inventory_base", None)
+if page != "⚡ Project Builder":
+    st.session_state.pop("project_parts_base", None)
+    st.session_state.pop("last_request", None)
 
 
 # ---------------- DASHBOARD ----------------
@@ -134,10 +194,7 @@ elif page == "⚡ Project Builder":
             ["GBP", "EUR", "USD", "UAH"]
         )
 
-    inventory = st.text_input(
-        "Components you already own",
-        placeholder="ESP32, Arduino Uno, SG90..."
-    )
+    st.caption("After analysing, enter your stock in Owned or use My Inventory.")
 
     st.divider()
 
@@ -157,6 +214,9 @@ elif page == "⚡ Project Builder":
 
     # Keep results visible when an edit triggers a Streamlit rerun.
     request = (project, location, algorithm)
+    if st.session_state.get("last_request") != request:
+        st.session_state.pop("project_parts_base", None)
+        st.session_state.pop("project_parts", None)
     if analyse:
         st.session_state["last_request"] = request
     elif st.session_state.get("last_request") != request:
@@ -178,7 +238,7 @@ elif page == "⚡ Project Builder":
             st.write("**Project:**", project)
             st.write("**Location:**", location)
             st.write("**Budget:**", budget, currency)
-            st.write("**Inventory:**", inventory or "None")
+
 
             st.divider()
 
@@ -242,59 +302,34 @@ elif page == "⚡ Project Builder":
                     "one servo and flex sensor per finger, five fingers by default, "
                     "and two boards for a wireless glove. Other parts usually start at one."
                 )
-                edited = st.data_editor(
-                    suggested[["name", "quantity"]],
-                    disabled=["name"],
-                    hide_index=True,
-                    width="stretch",
-                    column_config={
-                        "name": "Component",
-                        "quantity": st.column_config.NumberColumn(
-                            "Quantity", min_value=0, max_value=999,
-                            step=1, required=True, format="%d"
-                        ),
-                    },
-                )
-                suggested["quantity"] = edited["quantity"]
-                recommendations = calculate_costs(suggested)
-                total = round(recommendations["subtotal"].sum(), 2)
+                st.caption("Enter what you already have in Owned. Press Enter to apply an edit. Stock lasts for this session.")
+                parts = edit_stock(suggested, "project_parts")
+                basket, total, saved = shopping_list(parts)
 
-                col1, col2 = st.columns(2)
+                st.subheader("Shopping list")
+                col1, col2, col3 = st.columns(3)
+                col1.metric("Before inventory", f"£{total + saved:.2f}")
+                col2.metric("Saved", f"£{saved:.2f}")
+                col3.metric("To pay", f"£{total:.2f}")
 
-                with col1:
-
-                    st.metric(
-                        "Component types",
-                        int((recommendations["quantity"] > 0).sum())
+                if basket.empty:
+                    st.success("You have all the listed parts.")
+                else:
+                    st.dataframe(
+                        basket[["name", "quantity", "price_gbp", "subtotal"]],
+                        hide_index=True,
+                        width="stretch",
+                        column_config={
+                            "name": "Component",
+                            "quantity": "To buy",
+                            "price_gbp": st.column_config.NumberColumn("Unit price", format="£%.2f"),
+                            "subtotal": st.column_config.NumberColumn("Subtotal", format="£%.2f"),
+                        },
                     )
-
-                with col2:
-
-                    st.metric(
-                        "Estimated cost",
-                        f"£{total:.2f}"
-                    )
-
-                st.dataframe(
-                    recommendations[
-                        ["name", "quantity", "price_gbp", "subtotal"]
-                    ],
-                    hide_index=True,
-                    width="stretch",
-                    column_config={
-                        "name": "Component",
-                        "quantity": "Qty",
-                        "subtotal": st.column_config.NumberColumn("Subtotal", format="£%.2f"),
-                        "price_gbp": st.column_config.NumberColumn(
-                            "Unit price",
-                            format="£%.2f"
-                        )
-                    }
-                )
 
                 if currency == "GBP":
 
-                    remaining = budget - total
+                    remaining = round(budget - total, 2)
 
                     if remaining >= 0:
 
@@ -317,7 +352,85 @@ elif page == "⚡ Project Builder":
 
                 st.caption(
                     "Example prices in GBP. Review suggested quantities. "
-                    "Inventory and electrical compatibility "
+                    "Stock and electrical compatibility "
                     "have not yet been verified."
                 )
 # ---------------- COMPONENT CATALOGUE ----------------
+
+
+elif page == "📦 Component Catalogue":
+
+    st.header("Component catalogue")
+
+    st.caption("Example prices for development purposes")
+
+    search = st.text_input(
+        "Search components",
+        placeholder="ESP32, servo, sensor..."
+    )
+
+    categories = ["All"] + sorted(
+        components["category"].unique().tolist()
+    )
+
+    selected_category = st.selectbox(
+        "Filter by category",
+        categories
+    )
+
+    filtered = components.copy()
+
+    if search.strip():
+        search = search.strip()
+
+        filtered = filtered[
+            filtered["name"].str.contains(
+                search, case=False, regex=False
+            )
+            |
+            filtered["keywords"].str.contains(
+                search, case=False, regex=False
+            )
+        ]
+
+    if selected_category != "All":
+        filtered = filtered[
+            filtered["category"] == selected_category
+        ]
+
+    st.metric("Components found", len(filtered))
+
+    st.dataframe(
+        filtered[["name", "category", "interface", "price_gbp"]],
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "name": "Component",
+            "category": "Category",
+            "interface": "Interface",
+            "price_gbp": st.column_config.NumberColumn(
+                "Example price",
+                format="£%.2f"
+            )
+        }
+    )
+
+
+# ---------------- SUPPLIER MAP ----------------
+
+elif page == "📍 Supplier Map":
+
+    st.title("Supplier Map")
+
+    st.info("Supplier map is under development.")
+
+
+# ---------------- MY INVENTORY ----------------
+
+elif page == "🧰 My Inventory":
+
+    st.title("My Inventory")
+
+    st.caption("Enter your quantities and press Enter. Stock is shared with Project Builder for this session only. Refreshing the browser resets it.")
+    stock_table = edit_stock(components, "inventory")
+    st.metric("Component types in stock", int((stock_table["owned"] > 0).sum()))
