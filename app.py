@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from pathlib import Path
 from recommendation import recommend_components
+from matcher import find_projects, ai_recommend_components
 
 # ---------------- PAGE CONFIGURATION ----------------
 
@@ -139,6 +140,14 @@ elif page == "⚡ Project Builder":
 
     st.divider()
 
+    algorithm = st.selectbox(
+        "Recommendation engine",
+        [
+            "AI — TF-IDF & Cosine Similarity",
+            "Rule-based — Keyword Matching"
+        ]
+    )
+
     analyse = st.button(
         "⚡ Analyse my project",
         type="primary",
@@ -162,117 +171,123 @@ elif page == "⚡ Project Builder":
             st.write("**Location:**", location)
             st.write("**Budget:**", budget, currency)
             st.write("**Inventory:**", inventory or "None")
-            
+
             st.divider()
 
             st.subheader("Recommended components")
 
-            recommendations = recommend_components(
-                project,
-                components
-            )
+            if algorithm == "AI — TF-IDF & Cosine Similarity":
+
+                recommendations = ai_recommend_components(
+                    project
+                )
+
+                matches = find_projects(project)
+
+                if not matches.empty:
+
+                    best_match = matches.iloc[0]
+
+                    similarity = best_match["similarity"]
+
+                    st.markdown("#### Project similarity")
+
+                    st.progress(float(min(similarity, 1.0)))
+
+                    st.write(
+                        f"Cosine similarity: {similarity:.3f}"
+                    )
+
+                    st.caption(
+                        "Similarity measures text overlap, "
+                        "not recommendation accuracy."
+                    )
+
+                    with st.expander("View similar projects"):
+
+                        for row in matches.itertuples():
+
+                            st.write(
+                                f"**{row.similarity:.3f}** — "
+                                f"{row.description}"
+                            )
+
+            else:
+
+                recommendations = recommend_components(
+                    project,
+                    components
+                )
 
             if recommendations.empty:
 
                 st.info(
-                    "No matching components found. "
+                    "No suitable components found. "
                     "Try describing your project in more detail."
                 )
 
             else:
 
-                st.metric(
-                    "Suggested components",
-                    len(recommendations)
-                )
+                total = recommendations["price_gbp"].sum()
+
+                col1, col2 = st.columns(2)
+
+                with col1:
+
+                    st.metric(
+                        "Component types",
+                        len(recommendations)
+                    )
+
+                with col2:
+
+                    st.metric(
+                        "Estimated cost",
+                        f"£{total:.2f}"
+                    )
 
                 st.dataframe(
                     recommendations[
                         ["name", "category", "price_gbp"]
                     ],
                     hide_index=True,
-                    width="stretch"
+                    width="stretch",
+                    column_config={
+                        "name": "Component",
+                        "category": "Category",
+                        "price_gbp": st.column_config.NumberColumn(
+                            "Unit price",
+                            format="£%.2f"
+                        )
+                    }
                 )
+
+                if currency == "GBP":
+
+                    remaining = budget - total
+
+                    if remaining >= 0:
+
+                        st.success(
+                            f"Remaining budget: £{remaining:.2f}"
+                        )
+
+                    else:
+
+                        st.error(
+                            f"Over budget by £{abs(remaining):.2f}"
+                        )
+
+                else:
+
+                    st.info(
+                        "Prices are currently available in GBP only. "
+                        "Currency conversion is under development."
+                    )
 
                 st.caption(
-                    "Initial suggestions using keyword matching. "
-                    "Compatibility has not yet been verified."
+                    "Example prices based on one unit per component. "
+                    "Quantities, inventory and electrical compatibility "
+                    "have not yet been verified."
                 )
-
-
 # ---------------- COMPONENT CATALOGUE ----------------
-
-elif page == "📦 Component Catalogue":
-
-    st.header("Component catalogue")
-
-    st.caption("Example prices for development purposes")
-
-    search = st.text_input(
-        "Search components",
-        placeholder="ESP32, servo, sensor..."
-    )
-
-    categories = ["All"] + sorted(
-        components["category"].unique().tolist()
-    )
-
-    selected_category = st.selectbox(
-        "Filter by category",
-        categories
-    )
-
-    filtered = components.copy()
-
-    if search.strip():
-        search = search.strip()
-
-        filtered = filtered[
-            filtered["name"].str.contains(
-                search, case=False, regex=False
-            )
-            |
-            filtered["keywords"].str.contains(
-                search, case=False, regex=False
-            )
-        ]
-
-    if selected_category != "All":
-        filtered = filtered[
-            filtered["category"] == selected_category
-        ]
-
-    st.metric("Components found", len(filtered))
-
-    st.dataframe(
-        filtered[["name", "category", "interface", "price_gbp"]],
-        hide_index=True,
-        width="stretch",
-        column_config={
-            "name": "Component",
-            "category": "Category",
-            "interface": "Interface",
-            "price_gbp": st.column_config.NumberColumn(
-                "Example price",
-                format="£%.2f"
-            )
-        }
-    )
-
-
-# ---------------- SUPPLIER MAP ----------------
-
-elif page == "📍 Supplier Map":
-
-    st.title("Supplier Map")
-
-    st.info("Supplier map is under development.")
-
-
-# ---------------- MY INVENTORY ----------------
-
-elif page == "🧰 My Inventory":
-
-    st.title("My Inventory")
-
-    st.info("Inventory management is under development.")

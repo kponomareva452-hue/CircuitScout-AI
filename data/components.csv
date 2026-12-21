@@ -19,3 +19,33 @@ id,name,category,interface,price_gbp,keywords
 18,Push Button,Input,Digital,0.50,switch button input
 19,Potentiometer,Input,Analog,1.00,adjustable control knob
 20,Photoresistor,Sensor,Analog,0.80,light brightness detection
+21,Arduino Nano,Microcontroller,USB,8.00,compact arduino controller
+22,Raspberry Pi Pico,Microcontroller,USB,5.00,micropython controller embedded
+23,ESP8266,Microcontroller,WiFi,5.00,internet wireless iot
+24,ESP32-CAM,Microcontroller,WiFi,10.00,camera image streaming vision
+25,MG90S,Servo motor,PWM,5.00,metal gear micro servo
+26,DS3218,Servo motor,PWM,18.00,high torque servo robotic arm
+27,DC Gear Motor,DC motor,DC,4.00,wheels movement vehicle robot
+28,28BYJ-48,Stepper motor,Digital,5.00,rotation positioning stepper
+29,NEMA 17,Stepper motor,Driver,14.00,precision rotation positioning
+30,TB6612FNG,Motor controller,PWM,6.00,dual dc motor driver robot
+31,L298N,Motor controller,PWM,5.00,dc motor driver vehicle
+32,ULN2003,Motor controller,Digital,2.00,stepper motor driver
+33,A4988,Motor controller,STEP DIR,4.00,stepper motor control positioning
+34,IR Line Sensor,Sensor,Digital,2.00,line follower tracking black white
+35,PIR Motion Sensor,Sensor,Digital,3.00,movement human presence detection
+36,BMP280,Sensor,I2C SPI,4.00,pressure altitude temperature
+37,BME280,Sensor,I2C SPI,8.00,humidity pressure weather environment
+38,DS18B20,Sensor,OneWire,3.00,temperature digital thermometer
+39,VL53L0X,Sensor,I2C,7.00,distance ranging proximity laser
+40,MAX9814,Sensor,Analog,5.00,microphone audio sound detection
+41,Rotary Encoder,Input,Digital,3.00,rotation knob menu control
+42,Joystick Module,Input,Analog,3.00,direction movement controller
+43,4x4 Keypad,Input,Digital,4.00,buttons keyboard numbers input
+44,LCD1602 I2C,Display,I2C,6.00,text lcd display characters
+45,ST7789 TFT,Display,SPI,9.00,colour graphics screen display
+46,WS2812B LED Ring,Lighting,Digital,5.00,addressable rgb colourful lighting
+47,RGB LED,Lighting,PWM,1.00,colour red green blue lighting
+48,Resistor Kit,Passive component,None,5.00,resistance current limiting resistor
+49,Capacitor Kit,Passive component,None,6.00,capacitor filtering smoothing
+50,MicroSD Module,Storage,SPI,4.00,data logging memory storage

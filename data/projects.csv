@@ -1,0 +1,26 @@
+project_id,description,component_ids
+1,Build a robotic hand controlled by a glove with five moving fingers,1;4;6;9;16
+2,Create a wearable device that measures finger bending and sends data wirelessly,1;9;16
+3,Build a wireless weather station measuring temperature humidity and atmospheric pressure,1;37;10;16
+4,Create a digital thermometer displaying temperature on a small screen,2;38;11;16
+5,Build a robot that follows a black line using infrared sensors,2;27;30;34;16
+6,Create a wheeled robot that avoids obstacles and detects nearby objects,2;27;30;12;16
+7,Build a robotic arm with multiple rotating joints and strong servo motors,1;26;6;16
+8,Create a small interactive desktop robot that reacts to touch and movement,3;10;7;8;14
+9,Build an automatic night light that switches on when it becomes dark,2;20;17;48;15;16
+10,Create a colourful RGB lighting system controlled through WiFi,1;46;16
+11,Build a digital distance measuring device using ultrasonic waves,2;12;11;16
+12,Create a motion activated alarm that detects someone entering a room,2;35;14;16
+13,Build a device that records temperature measurements onto a memory card,2;38;50;16
+14,Create a wireless joystick remote controller for a robot,1;42;16
+15,Build a touchscreen free digital menu controlled by a rotating knob,2;41;44;16
+16,Create a digital spirit level measuring orientation and tilt angles,1;7;11;16
+17,Build a small electronic piano with buttons and sound output,2;18;14;16
+18,Create an electronic calculator with numerical keypad and LCD screen,2;43;44;16
+19,Build a miniature rotating platform with precise angular positioning,2;28;32;16
+20,Create a sound reactive lighting system using a microphone,1;40;46;16
+21,Build a compact digital clock display connected to wireless internet,3;11;16
+22,Create a device that measures brightness and displays light intensity,2;20;44;48;16
+23,Build a wireless camera for monitoring a 3D printer,24;16
+24,Create a mechanical drawing machine using precision stepper motors,2;29;33;16
+25,Build a small robot that moves its head when a touch sensor is pressed,3;25;8;16
