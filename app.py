@@ -77,6 +77,40 @@ def shopping_list(parts):
     return basket, total, saved
 
 
+def open_project_map(parts, location):
+    # Keep required quantities separate so later inventory edits still count.
+    st.session_state["map_project"] = (parts.copy(), location.strip())
+    st.session_state["navigation"] = "📍 Supplier Map"
+
+
+def project_list_on_map():
+    if "map_project" not in st.session_state:
+        return
+    required, city = st.session_state["map_project"]
+    current = required.copy()
+    current["owned"] = current["id"].map(st.session_state.stock).fillna(0).astype(int)
+    items, cost, _ = shopping_list(current)
+    with st.container(border=True):
+        st.subheader("Project shopping list")
+        st.text(f"Project location · {city}")
+        st.caption("Use the blue point to set the search area. The city does not move the map yet.")
+        if items.empty:
+            st.success("Your inventory covers this project.")
+        else:
+            units = int(items["quantity"].sum())
+            st.write(f"**To buy · {units} {'unit' if units == 1 else 'units'}** · £{cost:.2f} estimated")
+            st.dataframe(
+                items[["name", "quantity", "subtotal"]],
+                hide_index=True, width="stretch",
+                column_config={"name": "Component", "quantity": "To buy",
+                               "subtotal": st.column_config.NumberColumn("Estimate", format="£%.2f")},
+            )
+            st.caption("Catalogue estimates only. Confirm availability and prices with each shop.")
+        if st.button("Remove list from map"):
+            del st.session_state["map_project"]
+            st.rerun()
+
+
 # ---------------- SIDEBAR ----------------
 
 with st.sidebar:
@@ -95,7 +129,8 @@ with st.sidebar:
             "📦 Component Catalogue",
             "📍 Supplier Map",
             "🧰 My Inventory"
-        ]
+        ],
+        key="navigation",
     )
 
     st.divider()
@@ -399,6 +434,11 @@ elif page == "⚡ Project Builder":
                         },
                     )
 
+                if not basket.empty:
+                    st.button("Find suppliers for this list", type="primary",
+                              on_click=open_project_map, args=(parts, location))
+                    st.caption("Replaces the list on Supplier Map for this session.")
+
                 if currency == "GBP":
 
                     remaining = round(budget - total, 2)
@@ -493,6 +533,7 @@ elif page == "📦 Component Catalogue":
 elif page == "📍 Supplier Map":
 
     from supplier_map import show_supplier_map
+    project_list_on_map()
     show_supplier_map()
 
 
@@ -505,4 +546,5 @@ elif page == "🧰 My Inventory":
     st.caption("Enter your quantities and press Enter. Stock is shared with Project Builder for this session only. Refreshing the browser resets it.")
     stock_table = edit_stock(components, "inventory")
     st.metric("Component types in stock", int((stock_table["owned"] > 0).sum()))
+
 
