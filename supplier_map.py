@@ -8,6 +8,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
 
+from relevance import rank_shops
+from folium.plugins import MarkerCluster
 import folium
 import streamlit as st
 from streamlit_folium import st_folium
@@ -62,6 +64,10 @@ def build_map(shops, origin=PARIS, radius=None):
     if radius is not None:
         folium.Circle(origin, radius=radius * 1000, color="#1976d2", weight=2,
                       fill=True, fill_opacity=0.05, interactive=False).add_to(city_map)
+    cluster = MarkerCluster(
+        name="Shops", max_cluster_radius=42, show_coverage_on_hover=False,
+        spiderfy_on_max_zoom=True, zoom_to_bounds_on_click=True,
+    ).add_to(city_map)
     points = [origin]
     for shop in shops:
         point = float(shop["lat"]), float(shop["lon"])
@@ -76,7 +82,7 @@ def build_map(shops, origin=PARIS, radius=None):
                  'rel="noopener noreferrer">Get directions</a>')
         folium.Marker(point, tooltip=f"{name} · {km:.2f} km",
                       popup=folium.Popup(popup, max_width=250),
-                      icon=folium.Icon(color="purple" if "source" in shop else "orange", icon="shopping-cart")).add_to(city_map)
+                      icon=folium.Icon(color="purple" if "source" in shop else "orange", icon="shopping-cart")).add_to(cluster)
     if len(points) > 1:
         city_map.fit_bounds(points, padding=(40, 40), max_zoom=15)
     return city_map
@@ -126,13 +132,14 @@ def show_supplier_map():
 
     st.caption("Orange · Paris directory  /  Purple · OpenStreetMap listings. Component stock is unverified.")
     st.markdown("[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)")
-    parts_only = st.checkbox("Hide general electronics listings")
+    order = st.selectbox("Sort shops by", ["Component relevance", "Nearest first"])
+    parts_only = st.checkbox("Show likely component suppliers only")
+    st.caption("Ranking uses directory entries, shop categories and names. "
+               "Distance breaks ties. Scores are clues, not stock checks.")
     words = query.casefold().replace(",", " ").split()
     matches = []
     seen = {}
     for shop in nearby(directory, origin, radius) + nearby(remote, origin, radius):
-        if parts_only and shop.get("kind") == "General electronics":
-            continue
         if not all(w in (shop["name"] + " " + shop["address"]).casefold() for w in words):
             continue
         name = re.sub(r"[^\w]", "", shop["name"].casefold())
@@ -141,13 +148,12 @@ def show_supplier_map():
             continue
         seen.setdefault(name, []).append(point)
         matches.append(shop)
-    shops = sorted(matches, key=lambda shop: shop["km"])
+    shops = rank_shops(matches, order, parts_only)
     st.subheader(f"{len(shops)} shop" + ("s" if len(shops) != 1 else "") + f" within {radius} km")
-    if len(shops) > 50:
-        st.caption("Showing the nearest 50 matches. Narrow the search to see others.")
-        shops = shops[:50]
-    key = f"shops-{origin}-{radius}-{parts_only}-{len(shops)}"
-    event = st_folium(build_map(shops, origin, radius), key=key, height=400,
+    likely = sum(shop["score"] >= 2 for shop in shops)
+    st.caption(f"{likely} likely component suppliers · Click a numbered circle to explore nearby shops.")
+    key = f"shops-{origin}-{radius}-{parts_only}-{order}-{len(shops)}-{query}"
+    event = st_folium(build_map(shops, origin, radius), key=key, height=460,
                       use_container_width=True, returned_objects=["last_clicked"])
     click = (event or {}).get("last_clicked")
     if click:
@@ -158,14 +164,22 @@ def show_supplier_map():
 
     if not shops:
         st.info("No matches in range. Clear filters, increase the radius or move the starting point.")
-    for number, shop in enumerate(shops, 1):
+    # Cluster all matches, but render only one page of shop cards at a time.
+    start = 0
+    if len(shops) > 50:
+        start = st.selectbox("Shop cards", list(range(0, len(shops), 50)),
+                             format_func=lambda n: f"{n+1}–{min(n+50,len(shops))} of {len(shops)}",
+                             key="page-" + key)
+    for number, shop in enumerate(shops[start:start+50], start+1):
         with st.container(border=True):
             if "source" in shop:
                 st.text(f"{number}. {shop['name']} · {shop['km']:.2f} km")
                 st.caption(f"{shop['kind']} · [OpenStreetMap record]({shop['source']})")
             else:
-                st.markdown(f"**{shop['name']}** · {shop['km']:.2f} km")
+                st.markdown(f"**{number}. {shop['name']}** · {shop['km']:.2f} km")
                 st.caption("Paris directory")
+            label = ["Lower priority", "General", "Possible match", "Specialist"][shop["score"]]
+            st.caption(f"{label} · {shop['reason']}")
             st.text(shop["address"])
             left, right = st.columns(2)
             if shop["website"]:
