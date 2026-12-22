@@ -492,9 +492,8 @@ elif page == "📦 Component Catalogue":
 
 elif page == "📍 Supplier Map":
 
-    st.title("Supplier Map")
-
-    st.info("Supplier map is under development.")
+    from supplier_map import show_supplier_map
+    show_supplier_map()
 
 
 # ---------------- MY INVENTORY ----------------
@@ -506,3 +505,4 @@ elif page == "🧰 My Inventory":
     st.caption("Enter your quantities and press Enter. Stock is shared with Project Builder for this session only. Refreshing the browser resets it.")
     stock_table = edit_stock(components, "inventory")
     st.metric("Component types in stock", int((stock_table["owned"] > 0).sum()))
+
