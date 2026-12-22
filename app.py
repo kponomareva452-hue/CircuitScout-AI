@@ -344,7 +344,7 @@ elif page == "⚡ Project Builder":
                     st.info("No conflicts detected by current rules.")
 
                 st.caption(
-                    "Currently checks BME280 and BMP280 I²C address conflicts. "
+                    "Checks selected I²C address and signal voltage conflicts. "
                     "Full electrical compatibility is not yet verified."
                 )
 

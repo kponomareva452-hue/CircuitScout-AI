@@ -1,0 +1,6 @@
+kind,components,min_total,max_total,message
+total,BME280|BMP280,2,2,"Possible I²C address conflict. If both sensors share a bus, check whether you can set one to 0x76 and the other to 0x77."
+total,BME280|BMP280,3,,"These sensors have only two I²C addresses. To read them independently, consider an I²C multiplexer or separate buses."
+all,ESP32 DevKit|HC-SR04,,,"Check the HC-SR04 Echo signal. If your module outputs 5 V, do not connect Echo directly to an ESP32 GPIO. Use a suitable voltage divider or logic level converter."
+total,MPU6050,2,2,"Two MPU6050 sensors on one I²C bus need distinct addresses. Check AD0 settings for 0x68 and 0x69."
+total,MPU6050,3,,"For three or more MPU6050 sensors, consider an I²C multiplexer or separate buses."
