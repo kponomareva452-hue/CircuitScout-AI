@@ -4,6 +4,9 @@ from pathlib import Path
 from recommendation import recommend_components
 from quantity import add_quantities, calculate_costs
 from matcher import find_projects, ai_recommend_components
+from hybrid import hybrid_recommend, split_request
+from compatibility import check_compatibility
+from voltage import check_voltage
 
 # ---------------- PAGE CONFIGURATION ----------------
 
@@ -201,6 +204,7 @@ elif page == "⚡ Project Builder":
     algorithm = st.selectbox(
         "Recommendation engine",
         [
+            "Hybrid AI — Recommended",
             "AI — TF-IDF & Cosine Similarity",
             "Rule-based — Keyword Matching"
         ]
@@ -244,8 +248,22 @@ elif page == "⚡ Project Builder":
 
             st.subheader("Recommended components")
 
-            if algorithm == "AI — TF-IDF & Cosine Similarity":
+            if algorithm == "Hybrid AI — Recommended":
 
+                recommendations = hybrid_recommend(project)
+
+                request, excluded = split_request(project)
+
+                st.success("Hybrid analysis completed")
+
+                if excluded:
+
+                    st.info(
+                        "Excluded components: "
+                        + ", ".join(sorted(excluded))
+                    )
+
+            elif algorithm == "AI — TF-IDF & Cosine Similarity":
                 recommendations = ai_recommend_components(
                     project
                 )
@@ -296,7 +314,17 @@ elif page == "⚡ Project Builder":
 
             else:
 
-                suggested = add_quantities(project, recommendations)
+                quantity_text = (
+                    request
+                    if algorithm == "Hybrid AI — Recommended"
+                    else project
+                )
+
+                suggested = add_quantities(
+                    quantity_text,
+                    recommendations
+                )
+                
                 st.caption(
                     "Edit Quantity to match your design. The robotic hand example assumes "
                     "one servo and flex sensor per finger, five fingers by default, "
@@ -304,6 +332,50 @@ elif page == "⚡ Project Builder":
                 )
                 st.caption("Enter what you already have in Owned. Press Enter to apply an edit. Stock lasts for this session.")
                 parts = edit_stock(suggested, "project_parts")
+
+                st.subheader("Electrical compatibility")
+
+                warnings = check_compatibility(parts)
+
+                if warnings:
+                    for warning in warnings:
+                        st.warning(warning)
+                else:
+                    st.info("No conflicts detected by current rules.")
+
+                st.caption(
+                    "Currently checks BME280 and BMP280 I²C address conflicts. "
+                    "Full electrical compatibility is not yet verified."
+                )
+
+                with st.expander("⚡ Voltage compatibility checker"):
+
+                    receiver = st.selectbox(
+                        "Receiving microcontroller",
+                        ["ESP32 DevKit"]
+                    )
+
+                    signal_voltage = st.number_input(
+                        "Incoming signal voltage (V)",
+                        min_value=0.0,
+                        max_value=24.0,
+                        value=5.0,
+                        step=0.1
+                    )
+
+                    result = check_voltage(receiver, signal_voltage)
+
+                    if result.startswith("Warning"):
+                        st.error(result)
+
+                    else:
+                        st.info(result)
+
+                    st.caption(
+                        "Checks the maximum input voltage only. "
+                        "Full electrical compatibility is not verified."
+                    )
+                
                 basket, total, saved = shopping_list(parts)
 
                 st.subheader("Shopping list")

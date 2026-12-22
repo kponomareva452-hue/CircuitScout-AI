@@ -6,6 +6,7 @@ outside this test. Keep these cases out of projects.csv.
 """
 from matcher import ai_recommend_components, components, projects
 from recommendation import recommend_components
+from hybrid import hybrid_recommend
 
 # Six new descriptions of familiar designs, with fixed example parts.
 DESIGNS = [
@@ -56,8 +57,11 @@ def score(engine, cases, verbose):
 
 if __name__ == "__main__":
     engines = {
-        "Rules": lambda text: recommend_components(text, components),
+        "Rules": lambda text: recommend_components(
+            text, components
+        ),
         "TF-IDF": ai_recommend_components,
+        "Hybrid": hybrid_recommend,
     }
     groups = {"Designs": DESIGNS, "Parts": PARTS, "Overall": DESIGNS + PARTS}
     known = set(projects["description"].str.lower().str.strip())
