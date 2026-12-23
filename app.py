@@ -88,8 +88,9 @@ def project_list_on_map():
     currency, rate = st.session_state.get("map_prices", ("GBP", 1.0))
     symbol = SYMBOLS[currency]
     items, cost, _ = shopping_list(current, rate)
-    with st.container(border=True):
-        st.subheader("Project shopping list")
+    summary = f"{int(items.quantity.sum())} units · {symbol}{cost:.2f} estimated" if not items.empty else "Already owned"
+    with st.expander(f"Project shopping list · {summary}"):
+
         st.text(f"Project location · {city}")
         st.caption("Check the starting point below, then search OpenStreetMap for shops.")
         if items.empty:
@@ -350,8 +351,7 @@ elif page == "🛒 Online shopping":
 elif page == "📍 Supplier Map":
 
     from supplier_map import show_supplier_map
-    project_list_on_map()
-    show_supplier_map()
+    show_supplier_map(project_list_on_map)
 
 
 # ---------------- MY INVENTORY ----------------
