@@ -1,3 +1,4 @@
+from builder_ui import project_form, panel, breakdown
 from scout_ui import navigation, dashboard
 import streamlit as st
 import pandas as pd
@@ -139,63 +140,7 @@ if page == "🏠 Dashboard":
 
 elif page == "⚡ Project Builder":
 
-    st.title("Project Builder")
-    st.caption("Include quantities and any parts you want to use or avoid.")
-
-    project = st.text_area(
-        "Describe your project",
-        placeholder="I want to build a robotic hand with five servo motors...",
-        height=115
-    )
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        location = st.text_input(
-            "Your city",
-            placeholder="Paris, France"
-        )
-
-    with col2:
-        budget = st.number_input(
-            "Maximum budget",
-            min_value=1,
-            value=50
-        )
-
-    with col3:
-        currency = st.selectbox(
-            "Currency",
-            ["GBP", "EUR", "USD", "UAH"]
-        )
-
-    symbol = SYMBOLS[currency]
-    rate = 1.0
-    if currency != "GBP":
-        rate = st.number_input(f"{currency} per 1 GBP · editable example rate",
-                               min_value=0.0001, value=EXAMPLES[currency],
-                               format="%.4f", step=0.01, key=f"rate_{currency}")
-        st.caption("This rate is for estimates only. Enter your own rate for a more accurate comparison.")
-    st.session_state["catalogue_prices"] = (currency, rate)
-
-    st.caption("After analysing, enter your stock in Owned or use My Inventory.")
-
-    st.divider()
-
-    algorithm = st.selectbox(
-        "Recommendation engine",
-        [
-            "Hybrid AI — Recommended",
-            "AI — TF-IDF & Cosine Similarity",
-            "Rule-based — Keyword Matching"
-        ]
-    )
-
-    analyse = st.button(
-        "⚡ Analyse my project",
-        type="primary",
-        width="stretch"
-    )
+    project, location, budget, currency, symbol, rate, algorithm, analyse = project_form()
 
     # Keep results visible when an edit triggers a Streamlit rerun.
     request = (project, location, algorithm)
@@ -216,7 +161,7 @@ elif page == "⚡ Project Builder":
             st.warning("Please enter your city.")
 
         else:
-            st.subheader("Recommended components")
+            panel("03", "Recommended components")
 
             if algorithm == "Hybrid AI — Recommended":
 
@@ -224,7 +169,9 @@ elif page == "⚡ Project Builder":
 
                 request, excluded = split_request(project)
 
-                st.success("Hybrid analysis completed")
+                with st.expander("How did Hybrid AI choose these parts?"):
+                    st.write("The matcher looks for named parts first. For broader projects it can add parts from a similar design or fall back to keyword rules. It then removes recognised exclusions.")
+                    st.caption("Review the quantities and check the exact modules before buying.")
 
                 if excluded:
 
@@ -295,17 +242,17 @@ elif page == "⚡ Project Builder":
                     recommendations
                 )
                 
-                st.caption(
-                    "Edit Quantity to match your design. The robotic hand example assumes "
-                    "one servo and flex sensor per finger, five fingers by default, "
-                    "and two boards for a wireless glove. Other parts usually start at one."
-                )
-                st.caption("Enter what you already have in Owned. Press Enter to apply an edit. Stock lasts for this session.")
+                st.caption("Edit Required and Owned, then press Enter. Your inventory lasts for this session.")
+                if "hand" in project.lower():
+                    st.caption("The hand example assumes one servo and flex sensor per finger and two boards for a wireless glove.")
+                summary = st.empty()
                 parts = edit_stock(suggested, "project_parts")
-
-                st.subheader("Electrical compatibility")
-
                 warnings = check_compatibility(parts)
+                basket, total, saved = shopping_list(parts, rate)
+                with summary.container():
+                    breakdown(parts, basket, warnings)
+
+                panel("04", "Electrical compatibility")
 
                 if warnings:
                     for warning in warnings:
@@ -346,9 +293,7 @@ elif page == "⚡ Project Builder":
                         "Full electrical compatibility is not verified."
                     )
                 
-                basket, total, saved = shopping_list(parts, rate)
-
-                st.subheader("Shopping list")
+                panel("05", "Shopping list")
                 col1, col2, col3 = st.columns(3)
                 col1.metric("Before inventory", f"{symbol}{total + saved:.2f}")
                 col2.metric("Saved", f"{symbol}{saved:.2f}")
@@ -370,10 +315,13 @@ elif page == "⚡ Project Builder":
                     )
 
                 if not basket.empty:
-                    st.button("Plan online orders", type="primary", width="stretch",
+                    online, nearby = st.columns(2)
+                    online.button("Plan online orders", type="primary", width="stretch",
                               on_click=open_online, args=(parts, location, budget, currency))
-                    st.button("Find suppliers for this list",
+                    nearby.button("Find suppliers for this list", width="stretch",
                               on_click=open_project_map, args=(parts, location, currency, rate))
+                    st.download_button("Download shopping list (CSV)", shopping_csv(basket, currency),
+                                       file_name="CircuitScout-shopping-list.csv", mime="text/csv")
                     st.caption("Plan online orders in euros or use the Supplier Map for local shops.")
 
                 remaining = round(budget - total, 2)
