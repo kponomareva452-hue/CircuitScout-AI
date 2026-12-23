@@ -2,7 +2,8 @@ import streamlit as st
 import pandas as pd
 from pathlib import Path
 from recommendation import recommend_components
-from quantity import add_quantities, calculate_costs
+from quantity import add_quantities
+from prices import SYMBOLS, EXAMPLES, unit_cents, shopping_list, shopping_csv
 from matcher import find_projects, ai_recommend_components
 from hybrid import hybrid_recommend, split_request
 from compatibility import check_compatibility
@@ -66,20 +67,13 @@ def edit_stock(parts, key):
     return rows
 
 
-def shopping_list(parts):
-    full_price = calculate_costs(parts)["subtotal"].sum()
-    basket = parts.copy()
-    basket["quantity"] = (parts["quantity"] - parts["owned"]).clip(lower=0)
-    basket = calculate_costs(basket)
-    basket = basket[basket["quantity"] > 0]
-    total = round(basket["subtotal"].sum(), 2)
-    saved = round(full_price - total, 2)
-    return basket, total, saved
-
-
-def open_project_map(parts, location):
+def open_project_map(parts, location, currency, rate):
+    st.session_state["map_prices"] = (currency, rate)
     # Keep required quantities separate so later inventory edits still count.
     st.session_state["map_project"] = (parts.copy(), location.strip())
+    from city_search import locate
+    st.session_state["city_query"] = location.strip()
+    locate(location)
     st.session_state["navigation"] = "📍 Supplier Map"
 
 
@@ -89,26 +83,38 @@ def project_list_on_map():
     required, city = st.session_state["map_project"]
     current = required.copy()
     current["owned"] = current["id"].map(st.session_state.stock).fillna(0).astype(int)
-    items, cost, _ = shopping_list(current)
+    currency, rate = st.session_state.get("map_prices", ("GBP", 1.0))
+    symbol = SYMBOLS[currency]
+    items, cost, _ = shopping_list(current, rate)
     with st.container(border=True):
         st.subheader("Project shopping list")
         st.text(f"Project location · {city}")
-        st.caption("Use the blue point to set the search area. The city does not move the map yet.")
+        st.caption("Check the starting point below, then search OpenStreetMap for shops.")
         if items.empty:
             st.success("Your inventory covers this project.")
         else:
             units = int(items["quantity"].sum())
-            st.write(f"**To buy · {units} {'unit' if units == 1 else 'units'}** · £{cost:.2f} estimated")
+            st.write(f"**To buy · {units} {'unit' if units == 1 else 'units'}** · {symbol}{cost:.2f} estimated")
             st.dataframe(
                 items[["name", "quantity", "subtotal"]],
                 hide_index=True, width="stretch",
                 column_config={"name": "Component", "quantity": "To buy",
-                               "subtotal": st.column_config.NumberColumn("Estimate", format="£%.2f")},
+                               "subtotal": st.column_config.NumberColumn("Estimate", format=symbol + "%.2f")},
             )
+            st.download_button("Download shopping list (CSV)",
+                               shopping_csv(items, currency),
+                               "CircuitScout-shopping-list.csv", mime="text/csv")
+            if currency != "GBP":
+                st.caption(f"Estimate rate · 1 GBP = {rate:g} {currency} · not live")
             st.caption("Catalogue estimates only. Confirm availability and prices with each shop.")
         if st.button("Remove list from map"):
             del st.session_state["map_project"]
             st.rerun()
+
+
+def open_online(parts, location, budget, currency):
+    st.session_state["online_project"] = (parts.copy(), location.strip(), budget, currency)
+    st.session_state["navigation"] = "🛒 Online shopping"
 
 
 # ---------------- SIDEBAR ----------------
@@ -127,6 +133,7 @@ with st.sidebar:
             "🏠 Dashboard",
             "⚡ Project Builder",
             "📦 Component Catalogue",
+            "🛒 Online shopping",
             "📍 Supplier Map",
             "🧰 My Inventory"
         ],
@@ -231,6 +238,15 @@ elif page == "⚡ Project Builder":
             "Currency",
             ["GBP", "EUR", "USD", "UAH"]
         )
+
+    symbol = SYMBOLS[currency]
+    rate = 1.0
+    if currency != "GBP":
+        rate = st.number_input(f"{currency} per 1 GBP · editable example rate",
+                               min_value=0.0001, value=EXAMPLES[currency],
+                               format="%.4f", step=0.01, key=f"rate_{currency}")
+        st.caption("This rate is for estimates only. Enter your own rate for a more accurate comparison.")
+    st.session_state["catalogue_prices"] = (currency, rate)
 
     st.caption("After analysing, enter your stock in Owned or use My Inventory.")
 
@@ -411,62 +427,42 @@ elif page == "⚡ Project Builder":
                         "Full electrical compatibility is not verified."
                     )
                 
-                basket, total, saved = shopping_list(parts)
+                basket, total, saved = shopping_list(parts, rate)
 
                 st.subheader("Shopping list")
                 col1, col2, col3 = st.columns(3)
-                col1.metric("Before inventory", f"£{total + saved:.2f}")
-                col2.metric("Saved", f"£{saved:.2f}")
-                col3.metric("To pay", f"£{total:.2f}")
+                col1.metric("Before inventory", f"{symbol}{total + saved:.2f}")
+                col2.metric("Saved", f"{symbol}{saved:.2f}")
+                col3.metric("Parts estimate", f"{symbol}{total:.2f}")
 
                 if basket.empty:
                     st.success("You have all the listed parts.")
                 else:
                     st.dataframe(
-                        basket[["name", "quantity", "price_gbp", "subtotal"]],
+                        basket[["name", "quantity", "unit_price", "subtotal"]],
                         hide_index=True,
                         width="stretch",
                         column_config={
                             "name": "Component",
                             "quantity": "To buy",
-                            "price_gbp": st.column_config.NumberColumn("Unit price", format="£%.2f"),
-                            "subtotal": st.column_config.NumberColumn("Subtotal", format="£%.2f"),
+                            "unit_price": st.column_config.NumberColumn("Unit price", format=symbol + "%.2f"),
+                            "subtotal": st.column_config.NumberColumn("Subtotal", format=symbol + "%.2f"),
                         },
                     )
 
                 if not basket.empty:
-                    st.button("Find suppliers for this list", type="primary",
-                              on_click=open_project_map, args=(parts, location))
-                    st.caption("Replaces the list on Supplier Map for this session.")
+                    st.button("Plan online orders", type="primary", width="stretch",
+                              on_click=open_online, args=(parts, location, budget, currency))
+                    st.button("Find suppliers for this list",
+                              on_click=open_project_map, args=(parts, location, currency, rate))
+                    st.caption("Plan online orders in euros or use the Supplier Map for local shops.")
 
-                if currency == "GBP":
-
-                    remaining = round(budget - total, 2)
-
-                    if remaining >= 0:
-
-                        st.success(
-                            f"Remaining budget: £{remaining:.2f}"
-                        )
-
-                    else:
-
-                        st.error(
-                            f"Over budget by £{abs(remaining):.2f}"
-                        )
-
+                remaining = round(budget - total, 2)
+                if remaining >= 0:
+                    st.success(f"Remaining budget: {symbol}{remaining:.2f}")
                 else:
-
-                    st.info(
-                        "Prices are currently available in GBP only. "
-                        "Currency conversion is under development."
-                    )
-
-                st.caption(
-                    "Example prices in GBP. Review suggested quantities. "
-                    "Stock and electrical compatibility "
-                    "have not yet been verified."
-                )
+                    st.error(f"Over budget by {symbol}{abs(remaining):.2f}")
+                st.caption(f"Estimated parts in {currency}. Delivery excluded. Check stock and compatibility.")
 # ---------------- COMPONENT CATALOGUE ----------------
 
 
@@ -510,22 +506,33 @@ elif page == "📦 Component Catalogue":
             filtered["category"] == selected_category
         ]
 
+    currency, rate = st.session_state.get("catalogue_prices", ("GBP", 1.0))
+    symbol = SYMBOLS[currency]
+    filtered = filtered.copy()
+    filtered["unit_price"] = filtered["price_gbp"].map(lambda p: unit_cents(p, rate) / 100)
+    if currency != "GBP":
+        st.caption(f"Example conversion · 1 GBP = {rate:g} {currency} · not live")
     st.metric("Components found", len(filtered))
 
     st.dataframe(
-        filtered[["name", "category", "interface", "price_gbp"]],
+        filtered[["name", "category", "interface", "unit_price"]],
         hide_index=True,
         width="stretch",
         column_config={
             "name": "Component",
             "category": "Category",
             "interface": "Interface",
-            "price_gbp": st.column_config.NumberColumn(
+            "unit_price": st.column_config.NumberColumn(
                 "Example price",
-                format="£%.2f"
+                format=symbol + "%.2f"
             )
         }
     )
+
+
+elif page == "🛒 Online shopping":
+    from online_orders import show_orders
+    show_orders()
 
 
 # ---------------- SUPPLIER MAP ----------------
@@ -546,5 +553,6 @@ elif page == "🧰 My Inventory":
     st.caption("Enter your quantities and press Enter. Stock is shared with Project Builder for this session only. Refreshing the browser resets it.")
     stock_table = edit_stock(components, "inventory")
     st.metric("Component types in stock", int((stock_table["owned"] > 0).sum()))
+
 
 

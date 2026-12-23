@@ -21,6 +21,8 @@ def website(value):
 
 
 def parse_shops(payload):
+    if isinstance(payload, dict) and "timed out" in str(payload.get("remark", "")).lower():
+        raise ValueError("Overpass query timed out")
     if not isinstance(payload, dict) or payload.get("remark") or not isinstance(payload.get("elements"), list):
         raise ValueError("Incomplete Overpass response")
     shops = []
@@ -53,7 +55,31 @@ def fetch_shops(lat, lon, km):
     kinds = "|".join(KINDS)
     query = (f'[out:json][timeout:16];nwr["shop"~"^({kinds})$"]'
              f'(around:{metres},{lat:.3f},{lon:.3f});out center {LIMIT};')
-    response = requests.post(API, data={"data": query}, timeout=(4, 21),
+    response = requests.post(API, data={"data": query}, timeout=(10, 30),
                              headers={"User-Agent": "CircuitScout-AI/3.0 (https://github.com/kponomareva452-hue/CircuitScout-AI)"})
     response.raise_for_status()
     return parse_shops(response.json())
+
+
+def explain_error(error):
+    """Show an actionable reason without displaying raw HTML or user data."""
+    if isinstance(error, requests.HTTPError) and error.response is not None:
+        code = error.response.status_code
+        if code == 429:
+            wait = error.response.headers.get("Retry-After", "")
+            advice = f"Wait {wait} seconds before retrying." if wait.isdigit() else "Wait a few minutes before retrying."
+            return f"HTTP 429 · Too many requests. {advice}"
+        if code in (502, 503, 504):
+            return f"HTTP {code} · Overpass is temporarily unavailable. Try a smaller radius later."
+        return f"HTTP {code} · The server rejected the request. Check the status code before retrying."
+    if isinstance(error, requests.Timeout):
+        return "Network timeout · The server did not respond in time. Try again later."
+    if isinstance(error, requests.exceptions.SSLError):
+        return "TLS error · Could not verify the secure connection. Check your network and system clock."
+    if isinstance(error, requests.ConnectionError):
+        return "Connection error · Could not reach Overpass. Check your internet connection."
+    if str(error) == "Overpass query timed out":
+        return "Overpass query timed out · Reduce the search radius and try again."
+    if isinstance(error, ValueError):
+        return "Incomplete or invalid response · Try a smaller radius later."
+    return "Network request failed · Try again later."

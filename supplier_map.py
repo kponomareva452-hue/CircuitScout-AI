@@ -2,14 +2,15 @@
 import csv
 import re
 import requests
-from osm_shops import fetch_shops
+from osm_shops import fetch_shops, explain_error
 from math import asin, cos, radians, sin, sqrt
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
 
-from relevance import rank_shops
+from project_match import for_project, outstanding
 from folium.plugins import MarkerCluster
+from city_search import city_controls, manual_point
 import folium
 import streamlit as st
 from streamlit_folium import st_folium
@@ -95,35 +96,46 @@ def show_supplier_map():
     origin = st.session_state.get("supplier_origin", PARIS)
     search, limits = st.columns([2, 1])
     query = search.text_input("Filter results by name, city or postcode",
-                              placeholder="Paris, 75010 or Letmeknow")
+                              placeholder="Paris, 75010 or Letmeknow", key="shop_filter")
     radius = limits.selectbox("Search radius", [1, 2, 3, 5, 10, 25, 50],
                               index=3, format_func=lambda n: f"{n} km")
-    label = "Central Paris" if origin == PARIS else "Selected point"
+    city_controls()
+    label = st.session_state.get("city_label", "Central Paris" if origin == PARIS else "Selected point")
     st.write(f"**Starting point** · {label} ({origin[0]:.5f}, {origin[1]:.5f})")
     if st.button("Reset to central Paris"):
-        st.session_state["supplier_origin"] = PARIS
+        manual_point(PARIS)
         st.rerun()
 
     st.caption("Search sends the rounded point and radius to Overpass. Results may be cached for 30 minutes. "
-               "The text box filters results only. Click the map to change area.")
+               "Shop filters apply only to the current results.")
     area = (round(origin[0], 3), round(origin[1], 3), radius)
     if st.session_state.get("osm_area") != area:
+        st.session_state.pop("osm_error", None)
         st.session_state.pop("osm_result", None)
         st.session_state["osm_area"] = area
     if st.button("Search OpenStreetMap nearby", type="primary"):
         try:
             with st.spinner("Looking for electronics shops…"):
                 st.session_state["osm_result"] = fetch_shops(*area)
-        except (requests.RequestException, ValueError):
-            st.session_state["osm_result"] = None
+            st.session_state.pop("osm_error", None)
+        except (requests.RequestException, ValueError) as error:
+            st.session_state["osm_error"] = explain_error(error)
+            st.session_state.setdefault("osm_result", None)
 
     directory = find_shops("")
     remote, capped = [], False
+    if st.session_state.get("osm_error") and "osm_result" in st.session_state:
+        fallback = ("Live listings unavailable. Only saved shops within the radius can appear."
+                    if st.session_state.get("osm_result") is None
+                    else "Showing previous results for this area and saved shops.")
+        st.warning(st.session_state["osm_error"] + " " + fallback)
+        search_url = "https://www.google.com/maps/search/?" + urlencode({
+            "api": 1, "query": f"electronic components near {area[0]}, {area[1]}"})
+        st.link_button("Search Google Maps instead ↗", search_url)
+        st.caption("Opening this link shares the rounded map point with Google Maps.")
     if "osm_result" not in st.session_state:
         st.caption("Showing the Paris directory. Search OpenStreetMap to include other shops.")
-    elif st.session_state["osm_result"] is None:
-        st.warning("OpenStreetMap search unavailable. Only the saved Paris directory is being checked. Try again later.")
-    else:
+    elif st.session_state["osm_result"] is not None:
         remote, capped = st.session_state["osm_result"]
         if not remote:
             st.info("OpenStreetMap returned no shops for this search. Coverage varies by area.")
@@ -132,7 +144,14 @@ def show_supplier_map():
 
     st.caption("Orange · Paris directory  /  Purple · OpenStreetMap listings. Component stock is unverified.")
     st.markdown("[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)")
-    order = st.selectbox("Sort shops by", ["Component relevance", "Nearest first"])
+    needs = outstanding(st.session_state.get("map_project"), st.session_state.get("stock", {}))
+    options = ["Component relevance", "Nearest first"]
+    if needs:
+        options.insert(0, "My shopping list")
+    order = st.selectbox("Sort shops by", options)
+    if order == "My shopping list":
+        st.caption("Ranked by product pages, catalogue categories, then shop name clues. "
+                   "Only items still needed count. Check exact versions, quantities and stock directly.")
     parts_only = st.checkbox("Show likely component suppliers only")
     st.caption("Ranking uses directory entries, shop categories and names. "
                "Distance breaks ties. Scores are clues, not stock checks.")
@@ -148,8 +167,18 @@ def show_supplier_map():
             continue
         seen.setdefault(name, []).append(point)
         matches.append(shop)
-    shops = rank_shops(matches, order, parts_only)
-    st.subheader(f"{len(shops)} shop" + ("s" if len(shops) != 1 else "") + f" within {radius} km")
+    shops = for_project(matches, order, parts_only, needs)
+    if shops and order == "My shopping list":
+        linked = sum(bool(s["products"] or s["groups"]) for s in shops)
+        clues = sum(bool(s["hints"]) and not (s["products"] or s["groups"]) for s in shops)
+        if linked or clues:
+            st.caption(f"Shops with catalogue evidence · {linked}   /   Name clues only · {clues}")
+        else:
+            st.info("No part-specific evidence here. Showing general supplier relevance and distance.")
+    if not shops and st.session_state.get("osm_error") and "osm_result" in st.session_state:
+        st.subheader("No saved matches · live results unknown")
+    else:
+        st.subheader(f"{len(shops)} shop" + ("s" if len(shops) != 1 else "") + f" within {radius} km")
     likely = sum(shop["score"] >= 2 for shop in shops)
     st.caption(f"{likely} likely component suppliers · Click a numbered circle to explore nearby shops.")
     key = f"shops-{origin}-{radius}-{parts_only}-{order}-{len(shops)}-{query}"
@@ -159,7 +188,7 @@ def show_supplier_map():
     if click:
         point = round(click["lat"], 6), round((click["lng"] + 180) % 360 - 180, 6)
         if point != origin:
-            st.session_state["supplier_origin"] = point
+            manual_point(point)
             st.rerun()
 
     if not shops:
@@ -180,6 +209,14 @@ def show_supplier_map():
                 st.caption("Paris directory")
             label = ["Lower priority", "General", "Possible match", "Specialist"][shop["score"]]
             st.caption(f"{label} · {shop['reason']}")
+            if shop.get("products"):
+                for part, url in shop["products"].items():
+                    st.markdown(f"[{part} · product page ↗]({url})")
+            if shop.get("groups"):
+                st.markdown("[Related catalogue category ↗](https://www.vdram.com/49-composants-passifs?page=2)")
+                st.caption("Check exact parts or kits · " + ", ".join(shop["groups"]))
+            if shop.get("hints"):
+                st.caption("Shop name suggests a possible match · " + ", ".join(shop["hints"]))
             st.text(shop["address"])
             left, right = st.columns(2)
             if shop["website"]:
@@ -191,3 +228,4 @@ def show_supplier_map():
 
 if __name__ == "__main__":
     show_supplier_map()
+
