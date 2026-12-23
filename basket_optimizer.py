@@ -6,6 +6,7 @@ from math import prod
 from decimal import Decimal, ROUND_HALF_UP
 import streamlit as st
 from product_prices import availability
+from shopping_ui import highlight
 
 
 def cents(x):
@@ -103,7 +104,7 @@ def apply_plan(lines, fees):
 def planner(rows, selected, current, field, order_total, money, budget, currency):
     if st.session_state.pop("order_applied",False):
         st.success("Plan applied. Review the selected offers and delivery fees before checkout.")
-    with st.expander("Compare baskets including delivery", expanded=False):
+    with st.container():
         st.caption("Compares the latest retailer checks with your selected manual offers. "
                    "One source per component. Checked listings need enough stock. "
                    "A fresh check replaces a manual quote for the same listing in this comparison.")
@@ -111,7 +112,7 @@ def planner(rows, selected, current, field, order_total, money, budget, currency
         options, missing = choices(rows,selected,st.session_state.get("product_results",{}),saved)
         if missing:
             st.info("Still need an offer for " + ", ".join(missing) +
-                    ". Check retailer prices or enter a verified offer from another shop below.")
+                    ". Check retailer prices or enter a verified offer in Offers.")
             return
         if prod(map(len,options)) > 4096:
             st.warning("Too many combinations. Narrow the offers to compare at most 4,096 baskets.")
@@ -146,12 +147,14 @@ def planner(rows, selected, current, field, order_total, money, budget, currency
         ranked = compare(plans,fees,mode,penalty)
         st.caption(f"{len(ranked)} of {len(plans)} baskets have complete prices and delivery fees.")
         if len(ranked)<len(plans):
-            st.info("Incomplete baskets are excluded. Fill missing fees here or in Delivery by order below.")
+            st.info("Incomplete baskets are excluded. Fill missing fees here or on the Delivery tab.")
         if not ranked:
             return
         _,total,shipping,lines,orders = ranked[0]
-        st.subheader(f"{money(total)} delivered · {len(orders)} order(s)")
-        st.caption(f"Parts {money(total-shipping)} · Delivery {money(shipping)} · Best among fully quoted options")
+        highlight(total, shipping, orders, money, mode)
+        if len(ranked)>1 and mode == "Lowest delivered cost":
+            gap = ranked[1][1] - total
+            st.caption(f"{money(gap)} less than the next fully quoted basket." if gap else "Two or more baskets share the lowest delivered cost.")
         if currency == "EUR" and total > cents(budget):
             st.warning(f"{money(total-cents(budget))} above your budget.")
         for key,items in orders.items():
@@ -163,5 +166,5 @@ def planner(rows, selected, current, field, order_total, money, budget, currency
             st.dataframe([{"Orders":len(o),"Retailers":" + ".join(f"{k[0]} #{k[1]}" for k in o),
                            "Parts":money(t-s),"Delivery":money(s),"Total":money(t)}
                           for _,t,s,ls,o in ranked[:5]],hide_index=True)
-        st.button("Apply suggested basket",on_click=apply_plan,args=(lines,fees),
+        st.button("Apply suggested basket",on_click=apply_plan,args=(lines,fees),type="primary",
                   help="Replaces selected offers in the planner. Does not place any order.")
