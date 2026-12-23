@@ -335,66 +335,8 @@ elif page == "⚡ Project Builder":
 
 elif page == "📦 Component Catalogue":
 
-    st.header("Component catalogue")
-
-    st.caption("Example prices for development purposes")
-
-    search = st.text_input(
-        "Search components",
-        placeholder="ESP32, servo, sensor..."
-    )
-
-    categories = ["All"] + sorted(
-        components["category"].unique().tolist()
-    )
-
-    selected_category = st.selectbox(
-        "Filter by category",
-        categories
-    )
-
-    filtered = components.copy()
-
-    if search.strip():
-        search = search.strip()
-
-        filtered = filtered[
-            filtered["name"].str.contains(
-                search, case=False, regex=False
-            )
-            |
-            filtered["keywords"].str.contains(
-                search, case=False, regex=False
-            )
-        ]
-
-    if selected_category != "All":
-        filtered = filtered[
-            filtered["category"] == selected_category
-        ]
-
-    currency, rate = st.session_state.get("catalogue_prices", ("GBP", 1.0))
-    symbol = SYMBOLS[currency]
-    filtered = filtered.copy()
-    filtered["unit_price"] = filtered["price_gbp"].map(lambda p: unit_cents(p, rate) / 100)
-    if currency != "GBP":
-        st.caption(f"Example conversion · 1 GBP = {rate:g} {currency} · not live")
-    st.metric("Components found", len(filtered))
-
-    st.dataframe(
-        filtered[["name", "category", "interface", "unit_price"]],
-        hide_index=True,
-        width="stretch",
-        column_config={
-            "name": "Component",
-            "category": "Category",
-            "interface": "Interface",
-            "unit_price": st.column_config.NumberColumn(
-                "Example price",
-                format=symbol + "%.2f"
-            )
-        }
-    )
+    from catalogue_ui import catalogue
+    catalogue(components)
 
 
 elif page == "🛒 Online shopping":
