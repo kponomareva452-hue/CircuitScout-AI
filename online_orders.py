@@ -5,6 +5,7 @@ from urllib.parse import quote_plus
 
 import pandas as pd
 import streamlit as st
+from basket_optimizer import planner
 from product_prices import PRODUCTS, lookup, show_matches
 
 STORES = ["Amazon.fr", "GoTronic", "Letmeknow"]
@@ -87,6 +88,8 @@ def show_orders():
                 del st.session_state[key]
         st.rerun()
     summary = st.container()
+    comparison = st.container()
+    selected, current = {}, {}
     orders = defaultdict(list)
     st.subheader("Choose your offers")
     st.caption("Use the same order number for parts shipped together by one shop. "
@@ -105,6 +108,7 @@ def show_orders():
             size = field(c.number_input, "Units / pack", ("size",key), 1, min_value=1, step=1)
             price = field(d.number_input, "€ / pack", ("price",key,size), None,
                           min_value=0.0, step=0.01, placeholder="Enter price")
+            selected[ident] = (store,order,size,price)
             count, cost = quote(need,size,price)
             st.write(f"{count} pack(s) · {count*size} units · {count*size-need} spare · {money(cost)}")
             orders[(store,order)].append({"Shop":store,"Order":order,"Component":name,
@@ -130,6 +134,7 @@ def show_orders():
             shipping = None if estimate else field(st.number_input, "Delivery €", ("ship",key), None,
                                                    min_value=0.0, step=0.01, placeholder="Enter checkout quote")
             sub, fee, total = order_total([r["cost"] for r in items], shipping, estimate)
+            current[key] = fee
             totals.append((sub,fee,total))
             st.write(f"Parts {money(sub)} · Delivery {money(fee)} · Order total **{money(total)}**")
             for item in items:
@@ -155,3 +160,7 @@ def show_orders():
         st.download_button("Download order plan (CSV)", pd.DataFrame(export).to_csv(
             index=False, float_format="%.2f",na_rep="").encode("utf-8-sig"),
             "CircuitScout-orders.csv",mime="text/csv")
+
+
+    with comparison:
+        planner(rows,selected,current,field,order_total,money,budget,currency)
