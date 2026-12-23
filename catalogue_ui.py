@@ -84,7 +84,7 @@ def details(row, symbol):
     st.caption("Check the exact module and datasheet for voltage limits and pin layout.")
     with st.form(f"inventory_{row.id}"):
         qty = st.number_input("Quantity owned", min_value=0, max_value=999, step=1, value=int(row.owned))
-        st.caption("Updates My Inventory for this browser session.")
+        st.caption("Updates My Inventory in this browser.")
         if st.form_submit_button("Save to inventory", type="primary"):
             st.session_state.stock[row.id] = qty
             st.rerun()

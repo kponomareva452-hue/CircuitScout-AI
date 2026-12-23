@@ -122,9 +122,10 @@ def open_online(parts, location, budget, currency):
 # ---------------- SIDEBAR ----------------
 
 page = navigation()
+stock_slot = st.sidebar.container()
 
 if page != "🧰 My Inventory":
-    st.session_state.pop("inventory_base", None)
+    st.session_state.pop("stock_editor_base", None)
 if page != "⚡ Project Builder":
     st.session_state.pop("project_parts_base", None)
     st.session_state.pop("last_request", None)
@@ -242,7 +243,7 @@ elif page == "⚡ Project Builder":
                     recommendations
                 )
                 
-                st.caption("Edit Required and Owned, then press Enter. Your inventory lasts for this session.")
+                st.caption("Edit Required and Owned, then press Enter. Quantities sync with My Inventory.")
                 if "hand" in project.lower():
                     st.caption("The hand example assumes one servo and flex sensor per finger and two boards for a wireless glove.")
                 summary = st.empty()
@@ -357,12 +358,10 @@ elif page == "📍 Supplier Map":
 
 elif page == "🧰 My Inventory":
 
-    st.title("My Inventory")
-
-    st.caption("Enter your quantities and press Enter. Stock is shared with Project Builder for this session only. Refreshing the browser resets it.")
-    stock_table = edit_stock(components, "inventory")
-    st.metric("Component types in stock", int((stock_table["owned"] > 0).sum()))
+    from inventory_ui import inventory
+    inventory(components)
 
 
-
-
+from inventory_ui import sync_stock
+with stock_slot:
+    sync_stock(components)
