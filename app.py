@@ -1,3 +1,4 @@
+from scout_ui import navigation, dashboard
 import streamlit as st
 import pandas as pd
 from pathlib import Path
@@ -119,32 +120,7 @@ def open_online(parts, location, budget, currency):
 
 # ---------------- SIDEBAR ----------------
 
-with st.sidebar:
-
-    st.title("⚡ CircuitScout AI")
-
-    st.caption("Electronic Component Assistant")
-
-    st.divider()
-
-    page = st.radio(
-        "Navigation",
-        [
-            "🏠 Dashboard",
-            "⚡ Project Builder",
-            "📦 Component Catalogue",
-            "🛒 Online shopping",
-            "📍 Supplier Map",
-            "🧰 My Inventory"
-        ],
-        key="navigation",
-    )
-
-    st.divider()
-
-    st.caption("Version 0.1.0")
-    st.caption("ForgeHacks 2026")
-
+page = navigation()
 
 if page != "🧰 My Inventory":
     st.session_state.pop("inventory_base", None)
@@ -157,65 +133,19 @@ if page != "⚡ Project Builder":
 
 if page == "🏠 Dashboard":
 
-    st.title("Dashboard")
-
-    st.write("Welcome to CircuitScout AI")
-
-    st.divider()
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric(
-            "Components",
-            len(components)
-        )
-
-    with col2:
-        st.metric(
-            "Categories",
-            components["category"].nunique()
-        )
-
-    with col3:
-        st.metric(
-            "Interfaces",
-            components["interface"].nunique()
-        )
-
-    st.divider()
-
-    st.subheader("Components by category")
-
-    category_counts = components["category"].value_counts()
-
-    st.bar_chart(
-        category_counts,
-        color="#FF6B00"
-    )
-
+    dashboard(components)
 
 # ---------------- PROJECT BUILDER ----------------
 
 elif page == "⚡ Project Builder":
 
-    st.title("⚡ CircuitScout AI")
-
-    st.subheader("From your idea to the right components.")
-
-    st.write(
-        "Find compatible electronic components, "
-        "compare prices and discover local suppliers."
-    )
-
-    st.divider()
-
-    st.header("Let's build your project")
+    st.title("Project Builder")
+    st.caption("Include quantities and any parts you want to use or avoid.")
 
     project = st.text_area(
         "Describe your project",
         placeholder="I want to build a robotic hand with five servo motors...",
-        height=150
+        height=115
     )
 
     col1, col2, col3 = st.columns(3)
@@ -223,7 +153,7 @@ elif page == "⚡ Project Builder":
     with col1:
         location = st.text_input(
             "Your city",
-            placeholder="Cambridge, UK"
+            placeholder="Paris, France"
         )
 
     with col2:
@@ -286,17 +216,6 @@ elif page == "⚡ Project Builder":
             st.warning("Please enter your city.")
 
         else:
-            st.success("Project information received!")
-
-            st.subheader("Project summary")
-
-            st.write("**Project:**", project)
-            st.write("**Location:**", location)
-            st.write("**Budget:**", budget, currency)
-
-
-            st.divider()
-
             st.subheader("Recommended components")
 
             if algorithm == "Hybrid AI — Recommended":
@@ -553,6 +472,7 @@ elif page == "🧰 My Inventory":
     st.caption("Enter your quantities and press Enter. Stock is shared with Project Builder for this session only. Refreshing the browser resets it.")
     stock_table = edit_stock(components, "inventory")
     st.metric("Component types in stock", int((stock_table["owned"] > 0).sum()))
+
 
 
 

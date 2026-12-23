@@ -77,12 +77,13 @@ def show_orders():
     count_supported = sum(name in supported for _,name,_ in rows)
     st.caption(f"Price lookup available for {count_supported} of {len(rows)} component types. "
                "Checks selected French product pages. Amazon.fr and GoTronic use manual quotes.")
-    if st.button("Check retailer prices", type="primary", disabled=not count_supported):
+    actions = st.container(horizontal=True)
+    if actions.button("Check retailer prices", type="primary", disabled=not count_supported):
         with st.spinner("Checking product codes, prices and stock…"):
             st.session_state["product_results"] = lookup(rows)
     st.caption("Review each match before choosing Use price. Lookups are cached for 15 minutes. "
                "Saved quotes stay unchanged until you replace or clear them. Delivery is separate.")
-    if st.button("Clear online quotes"):
+    if actions.button("Clear online quotes"):
         for key in list(st.session_state):
             if key.startswith("order_"):
                 del st.session_state[key]
@@ -92,14 +93,14 @@ def show_orders():
     selected, current = {}, {}
     orders = defaultdict(list)
     st.subheader("Choose your offers")
-    st.caption("Use the same order number for parts shipped together by one shop. "
+    st.caption("Open a component to review prices. Use the same order number for parts shipped together by one shop. "
                "For separate Amazon sellers or deliveries, use different numbers.")
     for ident, name, need in rows:
         urls = links(name)
-        with st.container(border=True):
-            st.markdown(f"**{name}** · {need} needed")
+        with st.expander(f"{name} · {need} needed", expanded=ident == rows[0][0]):
             show_matches(ident, name, need)
-            for col, (store, url) in zip(st.columns(3), list(urls.items())[:3]):
+            col = st.container(horizontal=True)
+            for store, url in list(urls.items())[:3]:
                 col.link_button(store + " ↗", url)
             a,b,c,d = st.columns([2,1,1,1.4])
             store = field(a.selectbox, "Shop", ("shop",ident), STORES[0], options=list(urls))
