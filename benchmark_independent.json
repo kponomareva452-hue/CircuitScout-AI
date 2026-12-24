@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "I001",
+    "category": "realistic",
+    "query": "A model railway signal with a programmable board and red indicator",
+    "expected": [
+      "Arduino Uno",
+      "Red LED",
+      "Resistor Kit",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I002",
+    "category": "realistic",
+    "query": "Measure the mass of a small object electronically",
+    "expected": [
+      "Arduino Uno",
+      "HX711",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I003",
+    "category": "realistic",
+    "query": "Read the angle of a magnetic dial",
+    "expected": [
+      "Raspberry Pi Pico",
+      "AS5600",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I004",
+    "category": "realistic",
+    "query": "Measure current drawn by a USB-powered prototype",
+    "expected": [
+      "Raspberry Pi Pico",
+      "INA219",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I005",
+    "category": "realistic",
+    "query": "Show the direction of a handheld compass",
+    "expected": [
+      "ESP32-S3 DevKitC-1",
+      "BNO055",
+      "ILI9341",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I006",
+    "category": "realistic",
+    "query": "Make a small electronic metronome",
+    "expected": [
+      "Arduino Uno",
+      "Passive Buzzer",
+      "Potentiometer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I007",
+    "category": "realistic",
+    "query": "Count turns of a hand-operated dial",
+    "expected": [
+      "Arduino Uno",
+      "Rotary Encoder",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I008",
+    "category": "realistic",
+    "query": "Read four analog signals at high resolution",
+    "expected": [
+      "Raspberry Pi Pico",
+      "ADS1115",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I009",
+    "category": "realistic",
+    "query": "Generate a variable analog output from a digital board",
+    "expected": [
+      "Arduino Uno",
+      "MCP4725",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I010",
+    "category": "realistic",
+    "query": "Expand digital inputs on a small microcontroller",
+    "expected": [
+      "Raspberry Pi Pico",
+      "MCP23017",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I011",
+    "category": "realistic",
+    "query": "Make a tabletop quiz with four answer keys",
+    "expected": [
+      "Arduino Uno",
+      "Push Button",
+      "Red LED",
+      "Resistor Kit",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I012",
+    "category": "realistic",
+    "query": "Record acceleration of a toy cart",
+    "expected": [
+      "Raspberry Pi Pico",
+      "ADXL345",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I013",
+    "category": "realistic",
+    "query": "Make a colour-changing decorative lamp",
+    "expected": [
+      "ESP32 DevKit",
+      "RGB LED",
+      "Resistor Kit",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I014",
+    "category": "realistic",
+    "query": "Show indoor air quality on a small screen",
+    "expected": [
+      "ESP32 DevKit",
+      "BME680",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I015",
+    "category": "realistic",
+    "query": "Measure the distance to a book on a desk",
+    "expected": [
+      "Arduino Uno",
+      "HC-SR04",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I016",
+    "category": "realistic",
+    "query": "Make a touch-operated desk indicator",
+    "expected": [
+      "ESP32-C3 Mini",
+      "TTP223",
+      "Red LED",
+      "Resistor Kit",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I017",
+    "category": "realistic",
+    "query": "Read the position of a thumbstick on a computer",
+    "expected": [
+      "Arduino Leonardo",
+      "Joystick Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I018",
+    "category": "realistic",
+    "query": "Make a simple digital dice with a button",
+    "expected": [
+      "Arduino Uno",
+      "Push Button",
+      "TM1637",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I019",
+    "category": "realistic",
+    "query": "Show the brightness of a reading lamp numerically",
+    "expected": [
+      "Raspberry Pi Pico",
+      "BH1750",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I020",
+    "category": "realistic",
+    "query": "Make a small model windmill speed controller",
+    "expected": [
+      "Arduino Uno",
+      "DC Gear Motor",
+      "TB6612FNG",
+      "Potentiometer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I021",
+    "category": "constrained",
+    "query": "Build a prototype to measure gas resistance using ESP32-C3 Mini, BME680, SH1106 OLED and Jumper Wires",
+    "expected": [
+      "ESP32-C3 Mini",
+      "BME680",
+      "SH1106 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I022",
+    "category": "constrained",
+    "query": "Build a prototype to read magnetic angle using Arduino Nano, AS5600, TM1637 and Jumper Wires",
+    "expected": [
+      "Arduino Nano",
+      "AS5600",
+      "TM1637",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I023",
+    "category": "constrained",
+    "query": "Build a prototype to measure current using Raspberry Pi Pico 2, INA226, SSD1306 OLED and Jumper Wires",
+    "expected": [
+      "Raspberry Pi Pico 2",
+      "INA226",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I024",
+    "category": "constrained",
+    "query": "Build a prototype to sample analog inputs using Arduino Mega 2560, ADS1115, MicroSD Module and Jumper Wires",
+    "expected": [
+      "Arduino Mega 2560",
+      "ADS1115",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I025",
+    "category": "constrained",
+    "query": "Build a prototype to show a countdown using Arduino Leonardo, TM1637, Push Button and Jumper Wires",
+    "expected": [
+      "Arduino Leonardo",
+      "TM1637",
+      "Push Button",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I026",
+    "category": "constrained",
+    "query": "Build a prototype to read a colour sample using ESP32-S3 DevKitC-1, TCS34725, ILI9341 and Jumper Wires",
+    "expected": [
+      "ESP32-S3 DevKitC-1",
+      "TCS34725",
+      "ILI9341",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I027",
+    "category": "constrained",
+    "query": "Build a prototype to measure vibration using Raspberry Pi Pico W, LSM6DS3, ST7789 TFT and Jumper Wires",
+    "expected": [
+      "Raspberry Pi Pico W",
+      "LSM6DS3",
+      "ST7789 TFT",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I028",
+    "category": "constrained",
+    "query": "Build a prototype to read room humidity using Arduino Nano Every, SHT31, LCD1602 I2C and Jumper Wires",
+    "expected": [
+      "Arduino Nano Every",
+      "SHT31",
+      "LCD1602 I2C",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I029",
+    "category": "constrained",
+    "query": "Build a prototype to display a compass heading using ESP32 DevKit, BNO055, ST7789 TFT and Jumper Wires",
+    "expected": [
+      "ESP32 DevKit",
+      "BNO055",
+      "ST7789 TFT",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I030",
+    "category": "constrained",
+    "query": "Build a prototype to read a dial using Arduino Uno, Rotary Encoder, MAX7219 and Jumper Wires",
+    "expected": [
+      "Arduino Uno",
+      "Rotary Encoder",
+      "MAX7219",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I031",
+    "category": "constrained",
+    "query": "Build a prototype to control a toy motor using Raspberry Pi Pico, DRV8833, N20 Gearmotor and Jumper Wires",
+    "expected": [
+      "Raspberry Pi Pico",
+      "DRV8833",
+      "N20 Gearmotor",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I032",
+    "category": "constrained",
+    "query": "Build a prototype to read a contactless tag using ESP32-C3 Mini, RC522, TM1637 and Jumper Wires",
+    "expected": [
+      "ESP32-C3 Mini",
+      "RC522",
+      "TM1637",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I033",
+    "category": "constrained",
+    "query": "Build a prototype to sample ambient light using Arduino Nano, TSL2591, LCD1602 I2C and Jumper Wires",
+    "expected": [
+      "Arduino Nano",
+      "TSL2591",
+      "LCD1602 I2C",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I034",
+    "category": "constrained",
+    "query": "Build a prototype to measure range using Raspberry Pi Pico 2, VL53L1X, SH1106 OLED and Jumper Wires",
+    "expected": [
+      "Raspberry Pi Pico 2",
+      "VL53L1X",
+      "SH1106 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I035",
+    "category": "constrained",
+    "query": "Build a prototype to make a touch interface using Arduino Mega 2560, TTP223, RGB LED and Jumper Wires",
+    "expected": [
+      "Arduino Mega 2560",
+      "TTP223",
+      "RGB LED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I036",
+    "category": "constrained",
+    "query": "Build a prototype to read a joystick using Arduino Leonardo, Joystick Module, ILI9341 and Jumper Wires",
+    "expected": [
+      "Arduino Leonardo",
+      "Joystick Module",
+      "ILI9341",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I037",
+    "category": "constrained",
+    "query": "Build a prototype to make a time display using ESP32-S3 DevKitC-1, DS3231, MAX7219 and Jumper Wires",
+    "expected": [
+      "ESP32-S3 DevKitC-1",
+      "DS3231",
+      "MAX7219",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I038",
+    "category": "constrained",
+    "query": "Build a prototype to read a temperature probe using Arduino Nano Every, DS18B20, ST7789 TFT and Jumper Wires",
+    "expected": [
+      "Arduino Nano Every",
+      "DS18B20",
+      "ST7789 TFT",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I039",
+    "category": "constrained",
+    "query": "Build a prototype to expand digital inputs using Raspberry Pi Pico W, PCF8574, Push Button and Jumper Wires",
+    "expected": [
+      "Raspberry Pi Pico W",
+      "PCF8574",
+      "Push Button",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I040",
+    "category": "constrained",
+    "query": "Build a prototype to generate analog output using ESP32 DevKit, MCP4725, Potentiometer and Jumper Wires",
+    "expected": [
+      "ESP32 DevKit",
+      "MCP4725",
+      "Potentiometer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I041",
+    "category": "combined",
+    "query": "Read humidity and save timestamped readings to a card",
+    "expected": [
+      "ESP32 DevKit",
+      "SHT31",
+      "DS3231",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I042",
+    "category": "combined",
+    "query": "Show light intensity and beep when a threshold is reached",
+    "expected": [
+      "Raspberry Pi Pico",
+      "BH1750",
+      "SSD1306 OLED",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I043",
+    "category": "combined",
+    "query": "Display a compass heading and log it to removable storage",
+    "expected": [
+      "ESP32 DevKit",
+      "BNO055",
+      "ILI9341",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I044",
+    "category": "combined",
+    "query": "A temperature logger with a rotary knob for settings",
+    "expected": [
+      "Arduino Uno",
+      "DS18B20",
+      "MicroSD Module",
+      "Rotary Encoder",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I045",
+    "category": "combined",
+    "query": "A desk timer with a dial and audible feedback",
+    "expected": [
+      "Arduino Nano",
+      "TM1637",
+      "Rotary Encoder",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I046",
+    "category": "combined",
+    "query": "Measure vibration and record samples to a memory card",
+    "expected": [
+      "Raspberry Pi Pico",
+      "LSM6DS3",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I047",
+    "category": "combined",
+    "query": "Measure distance and display it with sound feedback",
+    "expected": [
+      "Arduino Uno",
+      "HC-SR04",
+      "SSD1306 OLED",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I048",
+    "category": "combined",
+    "query": "A colour detector with a rotary input for calibration",
+    "expected": [
+      "Raspberry Pi Pico",
+      "TCS34725",
+      "Rotary Encoder",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I049",
+    "category": "combined",
+    "query": "A power meter with removable storage",
+    "expected": [
+      "Raspberry Pi Pico",
+      "INA219",
+      "MicroSD Module",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I050",
+    "category": "combined",
+    "query": "A clock with humidity readings on a screen",
+    "expected": [
+      "Arduino Uno",
+      "DS3231",
+      "DHT22",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I051",
+    "category": "combined",
+    "query": "A touch controlled lamp with ambient light measurement",
+    "expected": [
+      "ESP32 DevKit",
+      "TTP223",
+      "BH1750",
+      "WS2812B LED Ring",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I052",
+    "category": "combined",
+    "query": "A keypad menu with audible key feedback",
+    "expected": [
+      "Arduino Uno",
+      "4x4 Keypad",
+      "LCD1602 I2C",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I053",
+    "category": "combined",
+    "query": "Read a magnetic shaft angle and store samples",
+    "expected": [
+      "Raspberry Pi Pico",
+      "AS5600",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I054",
+    "category": "combined",
+    "query": "A GPS readout with timestamped card logging",
+    "expected": [
+      "ESP32 DevKit",
+      "NEO-6M",
+      "ILI9341",
+      "DS3231",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I055",
+    "category": "combined",
+    "query": "A USB shortcut pad with a small status screen",
+    "expected": [
+      "Arduino Leonardo",
+      "4x4 Keypad",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I056",
+    "category": "combined",
+    "query": "A step counter with audible milestones",
+    "expected": [
+      "ESP32-C3 Mini",
+      "ADXL345",
+      "SSD1306 OLED",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I057",
+    "category": "combined",
+    "query": "A gas resistance monitor with a real time clock",
+    "expected": [
+      "ESP32 DevKit",
+      "BME680",
+      "DS3231",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I058",
+    "category": "combined",
+    "query": "A dial-controlled RGB lamp with a status OLED",
+    "expected": [
+      "ESP32 DevKit",
+      "Rotary Encoder",
+      "WS2812B LED Ring",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I059",
+    "category": "combined",
+    "query": "A multichannel analog recorder with a local display",
+    "expected": [
+      "Raspberry Pi Pico W",
+      "ADS1115",
+      "MicroSD Module",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I060",
+    "category": "combined",
+    "query": "A tabletop tilt indicator with a rotary calibration control",
+    "expected": [
+      "ESP32 DevKit",
+      "MPU6050",
+      "Rotary Encoder",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I061",
+    "category": "direct",
+    "query": "Please list INA219 and INA226",
+    "expected": [
+      "INA219",
+      "INA226"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I062",
+    "category": "direct",
+    "query": "Please list DRV8825 and TMC2209",
+    "expected": [
+      "DRV8825",
+      "TMC2209"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I063",
+    "category": "direct",
+    "query": "Please list BNO055 and LSM6DS3",
+    "expected": [
+      "BNO055",
+      "LSM6DS3"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I064",
+    "category": "direct",
+    "query": "Please list 74HC595 and 74HC165",
+    "expected": [
+      "74HC595",
+      "74HC165"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I065",
+    "category": "direct",
+    "query": "Please list ESP8266 and NRF24L01",
+    "expected": [
+      "ESP8266",
+      "NRF24L01"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I066",
+    "category": "direct",
+    "query": "Please list PCA9548A and TCA9548A",
+    "expected": [
+      "PCA9548A",
+      "TCA9548A"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I067",
+    "category": "direct",
+    "query": "Please list LM2596 and MT3608",
+    "expected": [
+      "LM2596",
+      "MT3608"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I068",
+    "category": "direct",
+    "query": "Please list VL53L0X and VL53L1X",
+    "expected": [
+      "VL53L0X",
+      "VL53L1X"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I069",
+    "category": "direct",
+    "query": "Please list MAX9814 and HX711",
+    "expected": [
+      "MAX9814",
+      "HX711"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I070",
+    "category": "direct",
+    "query": "Please list CD4011 and 74HC86",
+    "expected": [
+      "CD4011",
+      "74HC86"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I071",
+    "category": "quantity_exclusion",
+    "query": "Only thirteen MG90Ss",
+    "expected": [
+      "MG90S"
+    ],
+    "quantities": {
+      "MG90S": 13
+    },
+    "excluded": []
+  },
+  {
+    "id": "I072",
+    "category": "quantity_exclusion",
+    "query": "Only sixteen Red LEDs",
+    "expected": [
+      "Red LED"
+    ],
+    "quantities": {
+      "Red LED": 16
+    },
+    "excluded": []
+  },
+  {
+    "id": "I073",
+    "category": "quantity_exclusion",
+    "query": "Only twenty Push Buttons",
+    "expected": [
+      "Push Button"
+    ],
+    "quantities": {
+      "Push Button": 20
+    },
+    "excluded": []
+  },
+  {
+    "id": "I074",
+    "category": "quantity_exclusion",
+    "query": "Only seven ADS1115s",
+    "expected": [
+      "ADS1115"
+    ],
+    "quantities": {
+      "ADS1115": 7
+    },
+    "excluded": []
+  },
+  {
+    "id": "I075",
+    "category": "quantity_exclusion",
+    "query": "Only three Raspberry Pi Picos",
+    "expected": [
+      "Raspberry Pi Pico"
+    ],
+    "quantities": {
+      "Raspberry Pi Pico": 3
+    },
+    "excluded": []
+  },
+  {
+    "id": "I076",
+    "category": "quantity_exclusion",
+    "query": "Only 12 BME280s",
+    "expected": [
+      "BME280"
+    ],
+    "quantities": {
+      "BME280": 12
+    },
+    "excluded": []
+  },
+  {
+    "id": "I077",
+    "category": "quantity_exclusion",
+    "query": "Only 4x ESP32-C3 Minis",
+    "expected": [
+      "ESP32-C3 Mini"
+    ],
+    "quantities": {
+      "ESP32-C3 Mini": 4
+    },
+    "excluded": []
+  },
+  {
+    "id": "I078",
+    "category": "quantity_exclusion",
+    "query": "Only 8 Rotary Encoders",
+    "expected": [
+      "Rotary Encoder"
+    ],
+    "quantities": {
+      "Rotary Encoder": 8
+    },
+    "excluded": []
+  },
+  {
+    "id": "I079",
+    "category": "quantity_exclusion",
+    "query": "Only two Arduino Leonardos",
+    "expected": [
+      "Arduino Leonardo"
+    ],
+    "quantities": {
+      "Arduino Leonardo": 2
+    },
+    "excluded": []
+  },
+  {
+    "id": "I080",
+    "category": "quantity_exclusion",
+    "query": "Only fifteen RGB LEDs",
+    "expected": [
+      "RGB LED"
+    ],
+    "quantities": {
+      "RGB LED": 15
+    },
+    "excluded": []
+  },
+  {
+    "id": "I081",
+    "category": "quantity_exclusion",
+    "query": "Only two BME680s, without BME280",
+    "expected": [
+      "BME680"
+    ],
+    "quantities": {
+      "BME680": 2
+    },
+    "excluded": [
+      "BME280"
+    ]
+  },
+  {
+    "id": "I082",
+    "category": "quantity_exclusion",
+    "query": "Only two DRV8833s, without L298N",
+    "expected": [
+      "DRV8833"
+    ],
+    "quantities": {
+      "DRV8833": 2
+    },
+    "excluded": [
+      "L298N"
+    ]
+  },
+  {
+    "id": "I083",
+    "category": "quantity_exclusion",
+    "query": "Only two Raspberry Pi Pico 2s, without Raspberry Pi Pico W",
+    "expected": [
+      "Raspberry Pi Pico 2"
+    ],
+    "quantities": {
+      "Raspberry Pi Pico 2": 2
+    },
+    "excluded": [
+      "Raspberry Pi Pico W"
+    ]
+  },
+  {
+    "id": "I084",
+    "category": "quantity_exclusion",
+    "query": "Only two ILI9341s, without ST7789 TFT",
+    "expected": [
+      "ILI9341"
+    ],
+    "quantities": {
+      "ILI9341": 2
+    },
+    "excluded": [
+      "ST7789 TFT"
+    ]
+  },
+  {
+    "id": "I085",
+    "category": "quantity_exclusion",
+    "query": "Only two MG996Rs, without DS3218",
+    "expected": [
+      "MG996R"
+    ],
+    "quantities": {
+      "MG996R": 2
+    },
+    "excluded": [
+      "DS3218"
+    ]
+  },
+  {
+    "id": "I086",
+    "category": "unsupported",
+    "query": "Recommend a fountain pen",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I087",
+    "category": "unsupported",
+    "query": "Find a wireless mouse for my laptop",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I088",
+    "category": "unsupported",
+    "query": "Explain the meaning of current events",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I089",
+    "category": "unsupported",
+    "query": "I need a motor insurance quote",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I090",
+    "category": "unsupported",
+    "query": "Suggest a birthday cake",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I091",
+    "category": "unsupported",
+    "query": "What is the best light novel?",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I092",
+    "category": "unsupported",
+    "query": "Find a temperature forecast for Rome",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I093",
+    "category": "unsupported",
+    "query": "Recommend a mechanical keyboard to buy",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I094",
+    "category": "unsupported",
+    "query": "Tell me about the history of clocks",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I095",
+    "category": "unsupported",
+    "query": "Find a screen protector for my phone",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I096",
+    "category": "ambiguous",
+    "query": "Something useful for my desk",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I097",
+    "category": "ambiguous",
+    "query": "I want to make something fun",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I098",
+    "category": "ambiguous",
+    "query": "Can you help me with a school project?",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I099",
+    "category": "ambiguous",
+    "query": "Which one is better?",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "I100",
+    "category": "ambiguous",
+    "query": "I have a few parts already",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  }
+]
