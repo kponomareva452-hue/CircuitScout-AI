@@ -324,7 +324,7 @@ elif page == "⚡ Project Builder":
                               on_click=open_project_map, args=(parts, location, currency, rate))
                     st.download_button("Download shopping list (CSV)", shopping_csv(basket, currency),
                                        file_name="CircuitScout-shopping-list.csv", mime="text/csv")
-                    st.caption("Plan online orders in euros or use the Supplier Map for local shops.")
+                    st.caption("Plan online orders in GBP for the UK or EUR for France, or use the Supplier Map for local shops.")
 
                 remaining = round(budget - total, 2)
                 if remaining >= 0:

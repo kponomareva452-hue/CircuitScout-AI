@@ -15,7 +15,7 @@ BOX = """<svg viewBox="0 0 236 132" width="236" height="132">
 </g></svg>"""
 
 
-def header(rows=None, city=""):
+def header(rows=None, city="", region="Choose a project"):
     text = "Compare parts and delivery before you buy."
     if rows:
         text = f"{escape(str(city))} &nbsp; / &nbsp; {len(rows)} component types &nbsp; / &nbsp; {sum(r[2] for r in rows)} units needed"
@@ -36,7 +36,7 @@ def header(rows=None, city=""):
     @media(max-width:950px){{.order-head .box{{display:none}}.order-head .copy{{width:100%}}
         .quote-track .status{{margin-left:0}}.st-key-purchase [role=tab] p{{font-size:14px}}}}
     </style>
-    <div class="order-head"><div class="copy"><div class="cs-tag">CircuitScout AI &nbsp; / &nbsp; France · EUR</div>
+    <div class="order-head"><div class="copy"><div class="cs-tag">CircuitScout AI &nbsp; / &nbsp; {escape(region)}</div>
     <div class="title" role="heading" aria-level="1">Online shopping</div>{text}</div>
     <div class="box" aria-hidden="true">{artwork(BOX)}</div></div>""")
 
