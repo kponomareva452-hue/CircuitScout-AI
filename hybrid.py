@@ -6,6 +6,7 @@ from recommendation import recommend_components
 from quantity import add_quantities
 from feature_matcher import recommend_features
 from conflict_resolver import resolve_conflicts
+from intent_classifier import classify_intent
 
 PROJECT_WORDS = r"\b(build|make|design|create|robot|robotic|station|alarm|monitor|tracker|logger|system|project)\b"
 NEGATIVE = re.compile(
@@ -76,7 +77,13 @@ def candidates(text, *, trace=None, excluded=None):
 
 def hybrid_recommend(text, *, trace=None):
     request, excluded = split_request(text)
-    parts = candidates(request, trace=trace, excluded=excluded)
+    intent = classify_intent(request, has_named_parts=not direct_match(request).empty)
+    if trace is not None:
+        trace["intent"] = intent
+    if intent in ("unsupported", "ambiguous"):
+        parts = components.iloc[0:0].copy()
+    else:
+        parts = candidates(request, trace=trace, excluded=excluded)
     if trace is not None:
         trace['excluded'] = sorted(excluded)
         trace['request'] = request
