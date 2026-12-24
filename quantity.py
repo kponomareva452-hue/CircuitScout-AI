@@ -1,9 +1,10 @@
 import re
 
-WORDS = "zero one two three four five six seven eight nine ten".split()
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 COUNT = r"(?<![\w.-])(\d{1,3}|" + "|".join(WORDS) + r")(?:\s*[x×]\s*|\s+)"
 
 ALIASES = {
+    "Raspberry Pi Pico": r"picos?(?!\s+(?:w|2)\b)",
     "Raspberry Pi Pico W": r"pico ws?",
     "Raspberry Pi Pico 2": r"pico 2s?",
     "ESP32-S3 DevKitC-1": r"esp32[ -]s3s?",
