@@ -1,0 +1,504 @@
+[
+  {
+    "id": "U01",
+    "category": "constrained_design",
+    "query": "Create a desk readout of atmospheric pressure using a Pico and BMP280 with an SSD1306 OLED and jumper wires",
+    "expected": [
+      "Raspberry Pi Pico",
+      "BMP280",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U02",
+    "category": "constrained_design",
+    "query": "Make a classroom colour sorting demonstrator with Arduino Uno, TCS34725, SG90 and jumper wires",
+    "expected": [
+      "Arduino Uno",
+      "TCS34725",
+      "SG90",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U03",
+    "category": "constrained_design",
+    "query": "Build a USB shortcut controller with Arduino Leonardo, rotary encoder and jumper wires",
+    "expected": [
+      "Arduino Leonardo",
+      "Rotary Encoder",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U04",
+    "category": "constrained_design",
+    "query": "Design a tabletop temperature logger using Raspberry Pi Pico 2, DS18B20, MicroSD Module and jumper wires",
+    "expected": [
+      "Raspberry Pi Pico 2",
+      "DS18B20",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U05",
+    "category": "constrained_design",
+    "query": "Create a light meter using ESP32-C3 Mini, BH1750 and SH1106 OLED with jumper wires",
+    "expected": [
+      "ESP32-C3 Mini",
+      "BH1750",
+      "SH1106 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U06",
+    "category": "constrained_design",
+    "query": "Make a desk clock with Arduino Nano Every, DS3231, TM1637 and jumper wires",
+    "expected": [
+      "Arduino Nano Every",
+      "DS3231",
+      "TM1637",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U07",
+    "category": "constrained_design",
+    "query": "Build a tilt readout using Raspberry Pi Pico W, ADXL345, LCD1602 I2C and jumper wires",
+    "expected": [
+      "Raspberry Pi Pico W",
+      "ADXL345",
+      "LCD1602 I2C",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U08",
+    "category": "constrained_design",
+    "query": "Make a wireless knob interface with ESP32-S3, potentiometer and jumper wires",
+    "expected": [
+      "ESP32-S3 DevKitC-1",
+      "Potentiometer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U09",
+    "category": "constrained_design",
+    "query": "Create a contactless tag display with Arduino Nano, RC522, SSD1306 OLED and jumper wires",
+    "expected": [
+      "Arduino Nano",
+      "RC522",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U10",
+    "category": "constrained_design",
+    "query": "Build a tabletop gesture display with ESP32, APDS9960, ST7789 TFT and jumper wires",
+    "expected": [
+      "ESP32 DevKit",
+      "APDS9960",
+      "ST7789 TFT",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U11",
+    "category": "combined_features",
+    "query": "Make a WiFi desk station showing humidity and atmospheric pressure and saving readings to a memory card",
+    "expected": [
+      "ESP32 DevKit",
+      "BME280",
+      "SH1106 OLED",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U12",
+    "category": "combined_features",
+    "query": "Create a desktop pet with animated eyes that reacts to taps and shaking and measures room temperature and humidity",
+    "expected": [
+      "ESP32-C3 Mini",
+      "SH1106 OLED",
+      "MPU6050",
+      "TTP223",
+      "Passive Buzzer",
+      "DHT22",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U13",
+    "category": "combined_features",
+    "query": "Build an offline clock with seven segment digits that also measures ambient light in lux",
+    "expected": [
+      "Arduino Uno",
+      "DS3231",
+      "TM1637",
+      "BH1750",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U14",
+    "category": "combined_features",
+    "query": "Make a portable lux meter with an OLED and removable data storage",
+    "expected": [
+      "Raspberry Pi Pico",
+      "BH1750",
+      "SSD1306 OLED",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U15",
+    "category": "combined_features",
+    "query": "Create a WiFi greenhouse humidity monitor with a local readout and a memory card",
+    "expected": [
+      "Raspberry Pi Pico W",
+      "SHT31",
+      "SSD1306 OLED",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U16",
+    "category": "combined_features",
+    "query": "Build a USB macro pad with numerical keys and a rotary knob",
+    "expected": [
+      "Arduino Leonardo",
+      "4x4 Keypad",
+      "Rotary Encoder",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U17",
+    "category": "combined_features",
+    "query": "Create a digital spirit level with an OLED and a buzzer for feedback",
+    "expected": [
+      "ESP32 DevKit",
+      "MPU6050",
+      "SSD1306 OLED",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U18",
+    "category": "combined_features",
+    "query": "Make a tabletop RFID tag reader with a card identifier display and sound feedback",
+    "expected": [
+      "Raspberry Pi Pico",
+      "RC522",
+      "SSD1306 OLED",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U19",
+    "category": "combined_features",
+    "query": "Build a scrolling LED dot matrix sign with a real time clock",
+    "expected": [
+      "Arduino Uno",
+      "MAX7219",
+      "DS3231",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U20",
+    "category": "combined_features",
+    "query": "Create a wireless joystick remote with a small OLED status display",
+    "expected": [
+      "ESP32 DevKit",
+      "Joystick Module",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U21",
+    "category": "direct_parts",
+    "query": "I need a BME680 and INA226",
+    "expected": [
+      "BME680",
+      "INA226"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U22",
+    "category": "direct_parts",
+    "query": "Pico W, ADS1115, MCP4725",
+    "expected": [
+      "Raspberry Pi Pico W",
+      "ADS1115",
+      "MCP4725"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U23",
+    "category": "direct_parts",
+    "query": "Please list an Arduino Nano Every and a PCF8574",
+    "expected": [
+      "Arduino Nano Every",
+      "PCF8574"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U24",
+    "category": "direct_parts",
+    "query": "Only a TCS34725 and an APDS9960",
+    "expected": [
+      "TCS34725",
+      "APDS9960"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U25",
+    "category": "direct_parts",
+    "query": "Just a DS3231 and TM1637",
+    "expected": [
+      "DS3231",
+      "TM1637"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U26",
+    "category": "quantity_exclusion",
+    "query": "12 SG90 servos and 2 PCA9685",
+    "expected": [
+      "SG90",
+      "PCA9685"
+    ],
+    "quantities": {
+      "SG90": 12,
+      "PCA9685": 2
+    },
+    "excluded": []
+  },
+  {
+    "id": "U27",
+    "category": "quantity_exclusion",
+    "query": "Three ESP32-S3 boards and one ESP32",
+    "expected": [
+      "ESP32-S3 DevKitC-1",
+      "ESP32 DevKit"
+    ],
+    "quantities": {
+      "ESP32-S3 DevKitC-1": 3,
+      "ESP32 DevKit": 1
+    },
+    "excluded": []
+  },
+  {
+    "id": "U28",
+    "category": "quantity_exclusion",
+    "query": "Only 4x DHT22 and 2x SHT31",
+    "expected": [
+      "DHT22",
+      "SHT31"
+    ],
+    "quantities": {
+      "DHT22": 4,
+      "SHT31": 2
+    },
+    "excluded": []
+  },
+  {
+    "id": "U29",
+    "category": "quantity_exclusion",
+    "query": "Just eleven red LEDs",
+    "expected": [
+      "Red LED"
+    ],
+    "quantities": {
+      "Red LED": 11
+    },
+    "excluded": []
+  },
+  {
+    "id": "U30",
+    "category": "quantity_exclusion",
+    "query": "2 N20 gearmotors and one DRV8833",
+    "expected": [
+      "N20 Gearmotor",
+      "DRV8833"
+    ],
+    "quantities": {
+      "N20 Gearmotor": 2,
+      "DRV8833": 1
+    },
+    "excluded": []
+  },
+  {
+    "id": "U31",
+    "category": "quantity_exclusion",
+    "query": "Only 6 push buttons, no red LED",
+    "expected": [
+      "Push Button"
+    ],
+    "quantities": {
+      "Push Button": 6
+    },
+    "excluded": [
+      "Red LED"
+    ]
+  },
+  {
+    "id": "U32",
+    "category": "quantity_exclusion",
+    "query": "I need an ESP32-C3 Mini rather than ESP32",
+    "expected": [
+      "ESP32-C3 Mini"
+    ],
+    "quantities": {},
+    "excluded": [
+      "ESP32 DevKit"
+    ]
+  },
+  {
+    "id": "U33",
+    "category": "quantity_exclusion",
+    "query": "Just 3 SSD1306 OLEDs without SH1106 OLED or DHT22",
+    "expected": [
+      "SSD1306 OLED"
+    ],
+    "quantities": {
+      "SSD1306 OLED": 3
+    },
+    "excluded": [
+      "SH1106 OLED",
+      "DHT22"
+    ]
+  },
+  {
+    "id": "U34",
+    "category": "quantity_exclusion",
+    "query": "Only two Arduino Nano Every boards, not Arduino Nano",
+    "expected": [
+      "Arduino Nano Every"
+    ],
+    "quantities": {
+      "Arduino Nano Every": 2
+    },
+    "excluded": [
+      "Arduino Nano"
+    ]
+  },
+  {
+    "id": "U35",
+    "category": "quantity_exclusion",
+    "query": "5 flex sensors and 5 MG90S, exclude SG90",
+    "expected": [
+      "Flex Sensor",
+      "MG90S"
+    ],
+    "quantities": {
+      "Flex Sensor": 5,
+      "MG90S": 5
+    },
+    "excluded": [
+      "SG90"
+    ]
+  },
+  {
+    "id": "U36",
+    "category": "no_recommendation",
+    "query": "Hello, can you help me choose something?",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U37",
+    "category": "no_recommendation",
+    "query": "I want a project but have no idea what it should do",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U38",
+    "category": "no_recommendation",
+    "query": "Recommend a mechanical pencil",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U39",
+    "category": "no_recommendation",
+    "query": "I need a ceramic flower pot",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "U40",
+    "category": "no_recommendation",
+    "query": "Please explain the history of algebra",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  }
+]
