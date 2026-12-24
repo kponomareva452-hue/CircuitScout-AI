@@ -5,6 +5,7 @@ from matcher import components, ai_recommend_components
 from recommendation import recommend_components
 from quantity import add_quantities
 from feature_matcher import recommend_features
+from conflict_resolver import resolve_conflicts
 
 PROJECT_WORDS = r"\b(build|make|design|create|robot|robotic|station|alarm|monitor|tracker|logger|system|project)\b"
 NEGATIVE = re.compile(
@@ -16,7 +17,6 @@ NEXT = re.compile(r"\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or|nor)\s+)")
 
 
 def split_request(text):
-    """Return the positive request and explicitly excluded catalogue names."""
     text = " ".join(text.lower().replace("’", "'").split())
     excluded = set()
     chunks = []
@@ -54,14 +54,18 @@ def candidates(text, *, trace=None, excluded=None):
     only_parts = re.search(r'\b(only|just)\b', text, re.I)
     if not named.empty and (only_parts or not project):
         return named
-
     suggested = ai_recommend_components(text, trace=trace)
     if suggested.empty:
         suggested = recommend_components(text, components, reasons=trace['reasons'] if trace is not None else None)
     ids = set(named['id']) | set(suggested['id'])
+    removed = resolve_conflicts(text, named['name'], suggested['name'])
+    ids.difference_update(components.loc[components['name'].isin(removed), 'id'])
+    if trace is not None:
+        for name in removed:
+            trace['reasons'].pop(name, None)
     selected = components[components['id'].isin(ids) & ~components['name'].isin(excluded)].copy()
     if not selected.empty:
-        additional = recommend_features(text, selected['name'], excluded)
+        additional = recommend_features(text, selected['name'], excluded | removed)
         extra = components[components['name'].isin(additional)]
         ids.update(extra['id'])
         if trace is not None:
