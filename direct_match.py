@@ -14,6 +14,17 @@ names.update({
     "hc sr04": "HC-SR04",
     "sh1106": "SH1106 OLED",
     "ssd1306": "SSD1306 OLED",
+    "pico w": "Raspberry Pi Pico W",
+    "pico 2": "Raspberry Pi Pico 2",
+    "esp32 s3 devkit": "ESP32-S3 DevKitC-1",
+    "esp32-s3": "ESP32-S3 DevKitC-1",
+    "esp32 s3": "ESP32-S3 DevKitC-1",
+    "arduino mega": "Arduino Mega 2560",
+    "n20": "N20 Gearmotor",
+    "hc05": "HC-05",
+    "neo6m": "NEO-6M",
+    "bss138": "BSS138 Level Shifter",
+    "mfrc522": "RC522",
 })
 
 labels = sorted(names, key=len, reverse=True)

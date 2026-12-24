@@ -14,6 +14,12 @@ def icon(category):
     motor = '<circle cx="24" cy="24" r="13"/><path d="M24 7v5m0 24v5M7 24h5m24 0h5M18 29V19l6 7 6-7v10"/>'
     chip = '<rect x="11" y="11" width="26" height="26" rx="4"/><path d="M26 16l-8 10h7l-2 6 8-11h-7z" fill="#ff8c43" stroke="none"/>' + ''.join(f'<path d="M{i} 6v5m0 26v5M6 {i}h5m26 0h5"/>' for i in [17,24,31])
     shapes = {
+        "Power": '<rect x="5" y="13" width="35" height="22" rx="4"/><path d="M43 20v8M11 24h8m9-4v8m-4-4h8"/>',
+        "Timing": '<circle cx="24" cy="24" r="17"/><path d="M24 13v11l8 5M24 7v3M7 24h3m28 0h3M24 38v3"/>',
+        "Communication": '<circle cx="24" cy="18" r="3"/><path d="M24 21v19M16 40h16M17 11q-7 7 0 14m14-14q7 7 0 14M12 6q-12 12 0 24M36 6q12 12 0 24"/>',
+        "Logic": '<path d="M13 10h10a14 14 0 0 1 0 28H13ZM4 17h9M4 31h9M41 24h4"/><circle cx="39" cy="24" r="2"/>',
+        "Expansion": '<path d="M10 24h12V10h14m-14 14h14M22 24v14h14"/><circle cx="7" cy="24" r="3"/>' + ''.join(f'<circle cx="39" cy="{y}" r="3"/>' for y in (10,24,38)),
+        "Converter": '<path d="M5 16h34l-7-7m7 7-7 7M43 32H9l7-7m-7 7 7 7"/>',
         "Servo motor": '<rect x="9" y="20" width="30" height="18" rx="3"/><path d="M6 24h3m30 0h3M20 20v-6h8v6M11 11h26"/><circle cx="24" cy="11" r="3" fill="#162137"/>',
         "Sensor": '<circle cx="24" cy="24" r="4" fill="#ff8c43"/><path d="M16 16q-8 8 0 16m16-16q8 8 0 16M11 11q-13 13 0 26m26-26q13 13 0 26"/>',
         "Display": '<rect x="6" y="10" width="36" height="25" rx="3"/><path d="M18 40h12m-6-5v5M11 24h7l4-8 5 13 3-5h7"/>',

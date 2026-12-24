@@ -49,3 +49,53 @@ id,name,category,interface,price_gbp,keywords
 48,Resistor Kit,Passive component,None,5.00,resistance current limiting resistor
 49,Capacitor Kit,Passive component,None,6.00,capacitor filtering smoothing
 50,MicroSD Module,Storage,SPI,4.00,data logging memory storage
+51,ESP32-S3 DevKitC-1,Microcontroller,WiFi Bluetooth,12.00,esp32 s3 devkit usb wireless embedded
+52,Arduino Mega 2560,Microcontroller,USB,25.00,mega2560 arduino extra pins robotics
+53,Arduino Leonardo,Microcontroller,USB,18.00,atmega32u4 keyboard mouse hid
+54,Raspberry Pi Pico W,Microcontroller,WiFi Bluetooth,7.00,pico w wireless rp2040 micropython
+55,Raspberry Pi Pico 2,Microcontroller,USB,6.00,rp2350 micropython embedded
+56,Arduino Nano Every,Microcontroller,USB,12.00,atmega4809 compact breadboard
+57,DRV8833,Motor controller,PWM,4.00,dual h bridge dc motor driver wheels
+58,DRV8825,Motor controller,STEP DIR,5.00,stepper driver microstepping motion
+59,TMC2209,Motor controller,STEP DIR UART,8.00,quiet stepper driver 3d printer
+60,TB6600,Motor controller,STEP DIR,12.00,external stepper driver cnc
+61,FS90R,Servo motor,PWM,6.00,continuous rotation wheels micro servo
+62,MG995,Servo motor,PWM,8.00,metal gear high torque servo robotics
+63,N20 Gearmotor,DC motor,DC,5.00,compact geared motor wheels robot
+64,AS5600,Sensor,I2C Analog PWM,5.00,magnetic angle rotary position encoder
+65,TCA9548A,Expansion,I2C,5.00,multiplexer mux eight channels bus address
+66,PCA9548A,Expansion,I2C,5.00,switch mux eight channels multiplexer bus
+67,MCP23017,Expansion,I2C,4.00,gpio expander 16 inputs outputs
+68,PCF8574,Expansion,I2C,2.50,gpio expander eight pins
+69,ADS1115,Converter,I2C,5.00,adc analog digital converter 16 bit
+70,MCP4725,Converter,I2C,4.00,dac analog output converter 12 bit
+71,BSS138 Level Shifter,Converter,I2C,2.00,bidirectional logic voltage level converter module
+72,LM2596,Power,DC,3.00,buck step down dc converter regulator module
+73,XL4016,Power,DC,6.00,buck step down voltage regulator module
+74,MT3608,Power,DC,2.00,boost step up converter module
+75,INA219,Sensor,I2C,4.00,current voltage power monitoring
+76,INA226,Sensor,I2C,6.00,current voltage power measurement
+77,BH1750,Sensor,I2C,3.00,ambient light lux brightness
+78,TSL2591,Sensor,I2C,10.00,light luminosity infrared brightness
+79,APDS9960,Sensor,I2C,6.00,gesture proximity rgb colour color
+80,TCS34725,Sensor,I2C,7.00,colour color rgb detection
+81,VL53L1X,Sensor,I2C,10.00,distance ranging time of flight proximity
+82,BNO055,Sensor,I2C UART,27.00,imu orientation acceleration gyroscope compass
+83,ADXL345,Sensor,I2C SPI,4.00,accelerometer tilt motion
+84,LSM6DS3,Sensor,I2C SPI,7.00,imu gyroscope accelerometer motion
+85,SHT31,Sensor,I2C,6.00,temperature humidity weather
+86,BME680,Sensor,I2C SPI,15.00,temperature humidity pressure gas environment
+87,HX711,Converter,Digital,3.00,load cell amplifier scale weight adc
+88,DS3231,Timing,I2C,4.00,rtc real time clock calendar
+89,NRF24L01,Communication,SPI,3.00,wireless radio transceiver nrf24l01
+90,HC-05,Communication,UART,6.00,hc05 bluetooth serial module
+91,RC522,Communication,SPI,4.00,mfrc522 rfid reader tag
+92,NEO-6M,Communication,UART,9.00,gps receiver satellite navigation neo6m
+93,MAX7219,Display,SPI,5.00,led matrix driver dot digits
+94,TM1637,Display,Digital,3.00,seven segment clock digits
+95,ILI9341,Display,SPI,12.00,tft colour color graphics screen
+96,74HC595,Logic,Digital,1.00,serial parallel shift register output
+97,74HC165,Logic,Digital,1.00,parallel serial shift register input
+98,CD4011,Logic,Digital,0.80,quad nand gate cmos 4011 binary calculator
+99,74HC86,Logic,Digital,0.90,xor gate binary adder calculator
+100,NE555,Timing,Analog Digital,0.70,555 timer oscillator pulse clock

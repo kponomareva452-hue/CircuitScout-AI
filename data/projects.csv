@@ -24,3 +24,28 @@ project_id,description,component_ids
 23,Build a wireless camera for monitoring a 3D printer,24;16
 24,Create a mechanical drawing machine using precision stepper motors,2;29;33;16
 25,Build a small robot that moves its head when a touch sensor is pressed,3;25;8;16
+26,Build a contactless colour detector that identifies the RGB colour of an object,22;80;11;16
+27,Build a gesture controlled desk lamp that responds to hand swipes,1;79;46;16
+28,Build a portable light meter that reads ambient illuminance in lux,22;77;11;16
+29,Build a compass that shows magnetic heading and direction on a colour screen,51;82;95;16
+30,Build a wearable pedometer to count walking steps using an accelerometer,3;83;11;16
+31,Build a vibration monitor to measure shaking on a workbench,22;84;11;16
+32,Build a magnetic shaft angle meter that measures rotation with a magnet,22;64;11;16
+33,Build a parking assistant with a time of flight range sensor and beeping proximity alert,22;81;14;16
+34,Build a tabletop RFID tag reader that displays a card identifier,22;91;11;16
+35,Build a GPS dashboard showing satellite coordinates and ground speed,1;92;95;16
+36,Build a scrolling message sign using an LED dot matrix,2;93;16
+37,Build an offline bedside clock with a real time clock and seven segment digits,2;88;94;16
+38,Build a countdown kitchen timer with a buzzer and seven segment digits,21;94;18;14;16
+39,Build a USB macro pad with programmable shortcut keys,53;43;16
+40,Build a USB gamepad with a thumbstick and action buttons,53;42;18;16
+41,Build a binary half adder using XOR and NAND logic gates to show sum and carry,98;99;18;17;48;15;16
+42,Build an adjustable flashing indicator using a timer chip without a microcontroller,100;19;17;48;49;15;16
+43,Build a running light chaser with a shift register and a row of LEDs,2;96;17;48;15;16
+44,Build an I2C button panel with extra inputs using a GPIO expander,22;67;18;16
+45,Build a multichannel analog data logger with a high resolution ADC and removable storage,54;69;50;16
+46,Build a low voltage power meter showing current voltage and power consumption,22;75;11;16
+47,Build a greenhouse humidity monitor with a local readout and WiFi,54;85;11;16
+48,Build an indoor air quality monitor for relative gas resistance and humidity,1;86;11;16
+49,Build a miniature two wheel rover with compact geared motors and dual H bridge drive,55;57;63;16
+50,Build a desktop robot pet that reacts to taps and shaking with animated eyes and beeps,3;10;7;8;14;16
