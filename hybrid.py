@@ -7,6 +7,7 @@ from quantity import add_quantities
 from feature_matcher import recommend_features
 from conflict_resolver import resolve_conflicts
 from intent_classifier import classify_intent
+from requirements import select_requirements
 
 PROJECT_WORDS = r"\b(build|make|design|create|robot|robotic|station|alarm|monitor|tracker|logger|system|project)\b"
 NEGATIVE = re.compile(
@@ -58,6 +59,12 @@ def candidates(text, *, trace=None, excluded=None):
     suggested = ai_recommend_components(text, trace=trace)
     if suggested.empty:
         suggested = recommend_components(text, components, reasons=trace['reasons'] if trace is not None else None)
+    functional = select_requirements(text, named['name'], suggested['name'], excluded, components['name'])
+    if functional is not None:
+        if trace is not None:
+            trace['reasons'].clear()
+            trace['reasons'].update({name: [reason] for name, reason in functional.items()})
+        return components[components['name'].isin(functional)].copy()
     ids = set(named['id']) | set(suggested['id'])
     removed = resolve_conflicts(text, named['name'], suggested['name'])
     ids.difference_update(components.loc[components['name'].isin(removed), 'id'])
