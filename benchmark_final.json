@@ -1,0 +1,601 @@
+[
+  {
+    "id": "F001",
+    "category": "realistic",
+    "query": "Make a device to show humidity in a terrarium",
+    "expected": [
+      "Arduino Uno",
+      "DHT22",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F002",
+    "category": "realistic",
+    "query": "Make a device that detects movement in a model room and sounds a beep",
+    "expected": [
+      "Arduino Uno",
+      "PIR Motion Sensor",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F003",
+    "category": "realistic",
+    "query": "Make a small display that shows the temperature inside a model greenhouse",
+    "expected": [
+      "Arduino Uno",
+      "DS18B20",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F004",
+    "category": "realistic",
+    "query": "Create a colourful desk ornament whose colours change with music",
+    "expected": [
+      "ESP32 DevKit",
+      "MAX9814",
+      "WS2812B LED Ring",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F005",
+    "category": "realistic",
+    "query": "Read the identity of a contactless key fob on a screen",
+    "expected": [
+      "Raspberry Pi Pico",
+      "RC522",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F006",
+    "category": "realistic",
+    "query": "Make a tiny vehicle follow a dark stripe on white paper",
+    "expected": [
+      "Arduino Uno",
+      "IR Line Sensor",
+      "DC Gear Motor",
+      "TB6612FNG",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F007",
+    "category": "realistic",
+    "query": "Build a device to measure air pressure in my classroom",
+    "expected": [
+      "Raspberry Pi Pico",
+      "BMP280",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F008",
+    "category": "realistic",
+    "query": "Create a USB controller for scrolling through a document with a knob",
+    "expected": [
+      "Arduino Leonardo",
+      "Rotary Encoder",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F009",
+    "category": "realistic",
+    "query": "Show the direction of north on a small colour screen",
+    "expected": [
+      "ESP32 DevKit",
+      "BNO055",
+      "ILI9341",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F010",
+    "category": "realistic",
+    "query": "Make a desk lamp respond to a tap",
+    "expected": [
+      "ESP32-C3 Mini",
+      "TTP223",
+      "WS2812B LED Ring",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F011",
+    "category": "realistic",
+    "query": "Build a digital readout for the position of a sliding potentiometer",
+    "expected": [
+      "Arduino Uno",
+      "Potentiometer",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F012",
+    "category": "realistic",
+    "query": "Make a small electronic counter with a button and four digit display",
+    "expected": [
+      "Arduino Uno",
+      "Push Button",
+      "TM1637",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F013",
+    "category": "realistic",
+    "query": "Create a portable device to show satellite coordinates",
+    "expected": [
+      "ESP32 DevKit",
+      "NEO-6M",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F014",
+    "category": "realistic",
+    "query": "Make a circuit that flashes a red indicator without software using NE555",
+    "expected": [
+      "NE555",
+      "Red LED",
+      "Resistor Kit",
+      "Capacitor Kit",
+      "Breadboard",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F015",
+    "category": "realistic",
+    "query": "Measure the light level in lux near a window",
+    "expected": [
+      "Raspberry Pi Pico",
+      "BH1750",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F016",
+    "category": "combined",
+    "query": "Build a room temperature monitor with an OLED and removable storage",
+    "expected": [
+      "Arduino Uno",
+      "DS18B20",
+      "SSD1306 OLED",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F017",
+    "category": "combined",
+    "query": "Make a colour detector that beeps and displays the detected colour",
+    "expected": [
+      "Raspberry Pi Pico",
+      "TCS34725",
+      "Passive Buzzer",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F018",
+    "category": "combined",
+    "query": "Create a WiFi air pressure and humidity display",
+    "expected": [
+      "ESP32 DevKit",
+      "BME280",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F019",
+    "category": "combined",
+    "query": "Log magnetic shaft angle readings to an SD card",
+    "expected": [
+      "Raspberry Pi Pico",
+      "AS5600",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F020",
+    "category": "combined",
+    "query": "Make a digital clock with seven segment digits and a rotary knob for setting time",
+    "expected": [
+      "Arduino Uno",
+      "DS3231",
+      "TM1637",
+      "Rotary Encoder",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F021",
+    "category": "combined",
+    "query": "Build a light meter with a sound alert and memory card",
+    "expected": [
+      "Raspberry Pi Pico",
+      "BH1750",
+      "Passive Buzzer",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F022",
+    "category": "combined",
+    "query": "Create a USB shortcut keypad with an OLED status display",
+    "expected": [
+      "Arduino Leonardo",
+      "4x4 Keypad",
+      "SSD1306 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F023",
+    "category": "combined",
+    "query": "Make a touch controlled RGB light with wireless control",
+    "expected": [
+      "ESP32 DevKit",
+      "TTP223",
+      "WS2812B LED Ring",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F024",
+    "category": "combined",
+    "query": "Record low voltage current readings with timestamps",
+    "expected": [
+      "Raspberry Pi Pico",
+      "INA219",
+      "DS3231",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F025",
+    "category": "combined",
+    "query": "Create a tilt display with a buzzer when the angle exceeds a limit",
+    "expected": [
+      "ESP32 DevKit",
+      "MPU6050",
+      "SSD1306 OLED",
+      "Passive Buzzer",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F026",
+    "category": "constrained",
+    "query": "Build a humidity readout using Arduino Nano, SHT31, TM1637 and jumper wires",
+    "expected": [
+      "Arduino Nano",
+      "SHT31",
+      "TM1637",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F027",
+    "category": "constrained",
+    "query": "Make a colour sensor prototype with ESP32-C3 Mini, TCS34725, ST7789 TFT and jumper wires",
+    "expected": [
+      "ESP32-C3 Mini",
+      "TCS34725",
+      "ST7789 TFT",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F028",
+    "category": "constrained",
+    "query": "Build an angle display with Arduino Mega 2560, AS5600, SH1106 OLED and jumper wires",
+    "expected": [
+      "Arduino Mega 2560",
+      "AS5600",
+      "SH1106 OLED",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F029",
+    "category": "constrained",
+    "query": "Create a temperature logger using ESP32-S3 DevKitC-1, DS18B20, MicroSD Module and jumper wires",
+    "expected": [
+      "ESP32-S3 DevKitC-1",
+      "DS18B20",
+      "MicroSD Module",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F030",
+    "category": "constrained",
+    "query": "Make a dial interface with Raspberry Pi Pico 2, Rotary Encoder, TM1637 and jumper wires",
+    "expected": [
+      "Raspberry Pi Pico 2",
+      "Rotary Encoder",
+      "TM1637",
+      "Jumper Wires"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F031",
+    "category": "direct",
+    "query": "BME280 and BMP280",
+    "expected": [
+      "BME280",
+      "BMP280"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F032",
+    "category": "direct",
+    "query": "Please list NE555 and CD4011",
+    "expected": [
+      "NE555",
+      "CD4011"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F033",
+    "category": "direct",
+    "query": "I need a PCA9685 and MG995",
+    "expected": [
+      "PCA9685",
+      "MG995"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F034",
+    "category": "direct",
+    "query": "Just a PCF8574 and MCP4725",
+    "expected": [
+      "PCF8574",
+      "MCP4725"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F035",
+    "category": "direct",
+    "query": "Find a NEO-6M and HC-05",
+    "expected": [
+      "NEO-6M",
+      "HC-05"
+    ],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F036",
+    "category": "quantity_exclusion",
+    "query": "Seventeen push buttons",
+    "expected": [
+      "Push Button"
+    ],
+    "quantities": {
+      "Push Button": 17
+    },
+    "excluded": []
+  },
+  {
+    "id": "F037",
+    "category": "quantity_exclusion",
+    "query": "14 SG90 servos and 3 PCA9685",
+    "expected": [
+      "SG90",
+      "PCA9685"
+    ],
+    "quantities": {
+      "SG90": 14,
+      "PCA9685": 3
+    },
+    "excluded": []
+  },
+  {
+    "id": "F038",
+    "category": "quantity_exclusion",
+    "query": "Sixteen RGB LEDs without red LEDs",
+    "expected": [
+      "RGB LED"
+    ],
+    "quantities": {
+      "RGB LED": 16
+    },
+    "excluded": [
+      "Red LED"
+    ]
+  },
+  {
+    "id": "F039",
+    "category": "quantity_exclusion",
+    "query": "Two INA226 instead of INA219",
+    "expected": [
+      "INA226"
+    ],
+    "quantities": {
+      "INA226": 2
+    },
+    "excluded": [
+      "INA219"
+    ]
+  },
+  {
+    "id": "F040",
+    "category": "quantity_exclusion",
+    "query": "Five Arduino Nano Every, no Arduino Uno",
+    "expected": [
+      "Arduino Nano Every"
+    ],
+    "quantities": {
+      "Arduino Nano Every": 5
+    },
+    "excluded": [
+      "Arduino Uno"
+    ]
+  },
+  {
+    "id": "F041",
+    "category": "unsupported",
+    "query": "Recommend a wireless printer for school",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F042",
+    "category": "unsupported",
+    "query": "Explain why the sky is blue",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F043",
+    "category": "unsupported",
+    "query": "Find a hotel with a good breakfast",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F044",
+    "category": "unsupported",
+    "query": "What is the history of the electric guitar?",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F045",
+    "category": "unsupported",
+    "query": "Suggest a book about computer science",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F046",
+    "category": "ambiguous",
+    "query": "Can you help me get started?",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F047",
+    "category": "ambiguous",
+    "query": "I have no idea what to build",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F048",
+    "category": "ambiguous",
+    "query": "A fun weekend project please",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F049",
+    "category": "ambiguous",
+    "query": "Something interesting for my room",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  },
+  {
+    "id": "F050",
+    "category": "ambiguous",
+    "query": "I want to try electronics but do not know what",
+    "expected": [],
+    "quantities": {},
+    "excluded": []
+  }
+]

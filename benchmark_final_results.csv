@@ -1,0 +1,101 @@
+version,id,category,precision,recall,f1,exact,qty_correct,qty_total,excl_correct,excl_total,ms,missing,extra,predicted
+V1,F001,realistic,0.5,0.5,0.5,0,0,0,0,0,10.509332991205156,Arduino Uno; DHT22,Raspberry Pi Pico W; SHT31,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico W"": 1, ""SHT31"": 1}"
+V1,F002,realistic,1.0,1.0,1.0,1,0,0,0,0,2.165124984458089,,,"{""Arduino Uno"": 1, ""Passive Buzzer"": 1, ""Jumper Wires"": 1, ""PIR Motion Sensor"": 1}"
+V1,F003,realistic,1.0,1.0,1.0,1,0,0,0,0,1.8540830351412296,,,"{""Arduino Uno"": 1, ""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""DS18B20"": 1}"
+V1,F004,realistic,1.0,0.75,0.8571428571428571,0,0,0,0,0,1.9581670640036464,MAX9814,,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""WS2812B LED Ring"": 1}"
+V1,F005,realistic,0.75,0.75,0.75,0,0,0,0,0,1.9665409345179796,RC522,TCS34725,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""TCS34725"": 1}"
+V1,F006,realistic,0.3333333333333333,0.4,0.3636363636363636,0,0,0,0,0,1.9374999683350325,DC Gear Motor; IR Line Sensor; TB6612FNG,Breadboard; Photoresistor; Red LED; Resistor Kit,"{""Arduino Uno"": 1, ""Breadboard"": 1, ""Jumper Wires"": 1, ""Red LED"": 1, ""Photoresistor"": 1, ""Resistor Kit"": 1}"
+V1,F007,realistic,0.0,0.0,0,0,0,0,0,0,2.3954579373821616,BMP280; Jumper Wires; Raspberry Pi Pico,,{}
+V1,F008,realistic,0.3333333333333333,0.3333333333333333,0.3333333333333333,0,0,0,0,0,1.8686249386519194,Arduino Leonardo; Rotary Encoder,ESP32 DevKit; Joystick Module,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""Joystick Module"": 1}"
+V1,F009,realistic,0.75,0.75,0.75,0,0,0,0,0,1.994999940507114,ESP32 DevKit,ESP32-S3 DevKitC-1,"{""Jumper Wires"": 1, ""ESP32-S3 DevKitC-1"": 1, ""BNO055"": 1, ""ILI9341"": 1}"
+V1,F010,realistic,0.5,0.5,0.5,0,0,0,0,0,1.6161249950528145,ESP32-C3 Mini; TTP223,APDS9960; ESP32 DevKit,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""WS2812B LED Ring"": 1, ""APDS9960"": 1}"
+V1,F011,realistic,0.6,0.75,0.6666666666666665,0,0,0,0,0,4.18779207393527,Arduino Uno,Raspberry Pi Pico W; SHT31,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Potentiometer"": 1, ""Raspberry Pi Pico W"": 1, ""SHT31"": 1}"
+V1,F012,realistic,0.75,0.75,0.75,0,0,0,0,0,1.794207957573235,TM1637,Passive Buzzer,"{""Arduino Uno"": 1, ""Passive Buzzer"": 1, ""Jumper Wires"": 1, ""Push Button"": 1}"
+V1,F013,realistic,0.75,0.75,0.75,0,0,0,0,0,1.7865418922156096,SSD1306 OLED,ILI9341,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""NEO-6M"": 1, ""ILI9341"": 1}"
+V1,F014,realistic,0.8571428571428571,1.0,0.923076923076923,0,0,0,0,0,1.9196249777451158,,Potentiometer,"{""Breadboard"": 1, ""Jumper Wires"": 1, ""Red LED"": 1, ""Potentiometer"": 1, ""Resistor Kit"": 1, ""Capacitor Kit"": 1, ""NE555"": 1}"
+V1,F015,realistic,0.75,1.0,0.8571428571428571,0,0,0,0,0,1.756959012709558,,SSD1306 OLED,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""BH1750"": 1}"
+V1,F016,combined,0.5,0.4,0.4444444444444445,0,0,0,0,0,1.8904589815065265,Arduino Uno; DS18B20; SSD1306 OLED,ADS1115; Raspberry Pi Pico W,"{""Jumper Wires"": 1, ""MicroSD Module"": 1, ""Raspberry Pi Pico W"": 1, ""ADS1115"": 1}"
+V1,F017,combined,1.0,0.8,0.888888888888889,0,0,0,0,0,1.6470830887556076,Passive Buzzer,,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""TCS34725"": 1}"
+V1,F018,combined,0.5,0.5,0.5,0,0,0,0,0,1.6285419696941972,BME280; ESP32 DevKit,Raspberry Pi Pico W; SHT31,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico W"": 1, ""SHT31"": 1}"
+V1,F019,combined,0.75,0.75,0.75,0,0,0,0,0,1.7327920068055391,MicroSD Module,SSD1306 OLED,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""AS5600"": 1}"
+V1,F020,combined,1.0,0.8,0.888888888888889,0,0,0,0,0,1.8419580301269889,Rotary Encoder,,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""DS3231"": 1, ""TM1637"": 1}"
+V1,F021,combined,0.5,0.4,0.4444444444444445,0,0,0,0,0,1.6440419713035226,BH1750; Passive Buzzer; Raspberry Pi Pico,Arduino Uno; DS18B20,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""DS18B20"": 1, ""MicroSD Module"": 1}"
+V1,F022,combined,1.0,0.75,0.8571428571428571,0,0,0,0,0,1.8493339885026217,SSD1306 OLED,,"{""Jumper Wires"": 1, ""4x4 Keypad"": 1, ""Arduino Leonardo"": 1}"
+V1,F023,combined,1.0,0.75,0.8571428571428571,0,0,0,0,0,1.6362920869141817,TTP223,,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""WS2812B LED Ring"": 1}"
+V1,F024,combined,0.75,0.6,0.6666666666666665,0,0,0,0,0,1.529291970655322,DS3231; MicroSD Module,SSD1306 OLED,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""INA219"": 1}"
+V1,F025,combined,1.0,0.2,0.33333333333333337,0,0,0,0,0,1.7252919496968389,ESP32 DevKit; Jumper Wires; MPU6050; Passive Buzzer,,"{""SSD1306 OLED"": 1}"
+V1,F026,constrained,0.6666666666666666,1.0,0.8,0,0,0,0,0,1.8365000141784549,,Raspberry Pi Pico W; SSD1306 OLED,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Arduino Nano"": 1, ""Raspberry Pi Pico W"": 1, ""SHT31"": 1, ""TM1637"": 1}"
+V1,F027,constrained,0.6666666666666666,1.0,0.8,0,0,0,0,0,1.9204160198569298,,Raspberry Pi Pico; SSD1306 OLED,"{""ESP32-C3 Mini"": 1, ""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""ST7789 TFT"": 1, ""TCS34725"": 1}"
+V1,F028,constrained,0.6666666666666666,1.0,0.8,0,0,0,0,0,1.7353330040350556,,ESP32-C3 Mini; SSD1306 OLED,"{""ESP32-C3 Mini"": 1, ""SH1106 OLED"": 1, ""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Arduino Mega 2560"": 1, ""AS5600"": 1}"
+V1,F029,constrained,0.6666666666666666,1.0,0.8,0,0,0,0,0,1.7305410001426935,,Arduino Uno; SSD1306 OLED,"{""Arduino Uno"": 1, ""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""DS18B20"": 1, ""MicroSD Module"": 1, ""ESP32-S3 DevKitC-1"": 1}"
+V1,F030,constrained,1.0,1.0,1.0,1,0,0,0,0,1.722457935102284,,,"{""Jumper Wires"": 1, ""Rotary Encoder"": 1, ""Raspberry Pi Pico 2"": 1, ""TM1637"": 1}"
+V1,F031,direct,1.0,1.0,1.0,1,0,0,0,0,0.5715419538319111,,,"{""BMP280"": 1, ""BME280"": 1}"
+V1,F032,direct,1.0,1.0,1.0,1,0,0,0,0,0.48029201570898294,,,"{""CD4011"": 1, ""NE555"": 1}"
+V1,F033,direct,1.0,1.0,1.0,1,0,0,0,0,0.5597500130534172,,,"{""PCA9685"": 1, ""MG995"": 1}"
+V1,F034,direct,1.0,1.0,1.0,1,0,0,0,0,0.5525409942492843,,,"{""PCF8574"": 1, ""MCP4725"": 1}"
+V1,F035,direct,1.0,1.0,1.0,1,0,0,0,0,0.4807909717783332,,,"{""HC-05"": 1, ""NEO-6M"": 1}"
+V1,F036,quantity_exclusion,1.0,1.0,1.0,1,0,1,0,0,0.3720419481396675,,,"{""Push Button"": 1}"
+V1,F037,quantity_exclusion,1.0,1.0,1.0,1,2,2,0,0,0.5247920053079724,,,"{""SG90"": 14, ""PCA9685"": 3}"
+V1,F038,quantity_exclusion,1.0,1.0,1.0,1,0,1,1,1,0.5006249994039536,,,"{""RGB LED"": 1}"
+V1,F039,quantity_exclusion,1.0,1.0,1.0,1,1,1,1,1,0.49579108599573374,,,"{""INA226"": 2}"
+V1,F040,quantity_exclusion,1.0,1.0,1.0,1,1,1,1,1,0.4992079921066761,,,"{""Arduino Nano Every"": 5}"
+V1,F041,unsupported,0.0,0.0,0,0,0,0,0,0,1.8154579447582364,,ESP32-CAM; Jumper Wires,"{""Jumper Wires"": 1, ""ESP32-CAM"": 1}"
+V1,F042,unsupported,1.0,1.0,1.0,1,0,0,0,0,1.4277079608291388,,,{}
+V1,F043,unsupported,1.0,1.0,1.0,1,0,0,0,0,1.390750054270029,,,{}
+V1,F044,unsupported,1.0,1.0,1.0,1,0,0,0,0,1.3855419820174575,,,{}
+V1,F045,unsupported,1.0,1.0,1.0,1,0,0,0,0,1.3751250226050615,,,{}
+V1,F046,ambiguous,1.0,1.0,1.0,1,0,0,0,0,1.372458995319903,,,{}
+V1,F047,ambiguous,1.0,1.0,1.0,1,0,0,0,0,1.371458056382835,,,{}
+V1,F048,ambiguous,1.0,1.0,1.0,1,0,0,0,0,1.3630830217152834,,,{}
+V1,F049,ambiguous,0.0,0.0,0,0,0,0,0,0,1.4119590632617474,,Arduino Uno; Jumper Wires; PIR Motion Sensor; Passive Buzzer,"{""Arduino Uno"": 1, ""Passive Buzzer"": 1, ""Jumper Wires"": 1, ""PIR Motion Sensor"": 1}"
+V1,F050,ambiguous,1.0,1.0,1.0,1,0,0,0,0,1.389542012475431,,,{}
+Final,F001,realistic,0.5,0.5,0.5,0,0,0,0,0,8.994999923743308,Arduino Uno; DHT22,ESP32 DevKit; SHT31,"{""ESP32 DevKit"": 1, ""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""SHT31"": 1}"
+Final,F002,realistic,1.0,1.0,1.0,1,0,0,0,0,10.673124925233424,,,"{""Arduino Uno"": 1, ""Passive Buzzer"": 1, ""Jumper Wires"": 1, ""PIR Motion Sensor"": 1}"
+Final,F003,realistic,1.0,1.0,1.0,1,0,0,0,0,8.35275009740144,,,"{""Arduino Uno"": 1, ""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""DS18B20"": 1}"
+Final,F004,realistic,1.0,0.75,0.8571428571428571,0,0,0,0,0,3.562375088222325,MAX9814,,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""WS2812B LED Ring"": 1}"
+Final,F005,realistic,0.75,0.75,0.75,0,0,0,0,0,7.369708037003875,RC522,TCS34725,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""TCS34725"": 1}"
+Final,F006,realistic,0.3333333333333333,0.4,0.3636363636363636,0,0,0,0,0,6.156458985060453,DC Gear Motor; IR Line Sensor; TB6612FNG,Breadboard; Photoresistor; Red LED; Resistor Kit,"{""Arduino Uno"": 1, ""Breadboard"": 1, ""Jumper Wires"": 1, ""Red LED"": 1, ""Photoresistor"": 1, ""Resistor Kit"": 1}"
+Final,F007,realistic,0.0,0.0,0,0,0,0,0,0,5.597291048616171,BMP280; Jumper Wires; Raspberry Pi Pico,,{}
+Final,F008,realistic,0.3333333333333333,0.3333333333333333,0.3333333333333333,0,0,0,0,0,9.114040993154049,Arduino Leonardo; Rotary Encoder,ESP32 DevKit; Joystick Module,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""Joystick Module"": 1}"
+Final,F009,realistic,0.75,0.75,0.75,0,0,0,0,0,9.700541966594756,ESP32 DevKit,ESP32-S3 DevKitC-1,"{""Jumper Wires"": 1, ""ESP32-S3 DevKitC-1"": 1, ""BNO055"": 1, ""ILI9341"": 1}"
+Final,F010,realistic,0.5,0.5,0.5,0,0,0,0,0,15.36483399104327,ESP32-C3 Mini; TTP223,APDS9960; ESP32 DevKit,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""WS2812B LED Ring"": 1, ""APDS9960"": 1}"
+Final,F011,realistic,0.6,0.75,0.6666666666666665,0,0,0,0,0,12.241333955898881,Arduino Uno,Raspberry Pi Pico W; SHT31,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Potentiometer"": 1, ""Raspberry Pi Pico W"": 1, ""SHT31"": 1}"
+Final,F012,realistic,0.75,0.75,0.75,0,0,0,0,0,4.685209016315639,TM1637,Passive Buzzer,"{""Arduino Uno"": 1, ""Passive Buzzer"": 1, ""Jumper Wires"": 1, ""Push Button"": 1}"
+Final,F013,realistic,0.75,0.75,0.75,0,0,0,0,0,4.051332944072783,SSD1306 OLED,ILI9341,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""NEO-6M"": 1, ""ILI9341"": 1}"
+Final,F014,realistic,0.8571428571428571,1.0,0.923076923076923,0,0,0,0,0,4.8371669836342335,,Potentiometer,"{""Breadboard"": 1, ""Jumper Wires"": 1, ""Red LED"": 1, ""Potentiometer"": 1, ""Resistor Kit"": 1, ""Capacitor Kit"": 1, ""NE555"": 1}"
+Final,F015,realistic,0.6666666666666666,0.6666666666666666,0.6666666666666666,0,0,0,0,0,8.897000108845532,Raspberry Pi Pico,Arduino Uno,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""BH1750"": 1}"
+Final,F016,combined,1.0,0.8,0.888888888888889,0,0,0,0,0,5.212874966673553,SSD1306 OLED,,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""DS18B20"": 1, ""MicroSD Module"": 1}"
+Final,F017,combined,1.0,1.0,1.0,1,0,0,0,0,2.8393330285325646,,,"{""SSD1306 OLED"": 1, ""Passive Buzzer"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico"": 1, ""TCS34725"": 1}"
+Final,F018,combined,0.5,0.5,0.5,0,0,0,0,0,2.8106250101700425,BME280; ESP32 DevKit,Raspberry Pi Pico W; SHT31,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""Raspberry Pi Pico W"": 1, ""SHT31"": 1}"
+Final,F019,combined,0.75,0.75,0.75,0,0,0,0,0,2.4882080033421516,Raspberry Pi Pico,Arduino Uno,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""MicroSD Module"": 1, ""AS5600"": 1}"
+Final,F020,combined,1.0,1.0,1.0,1,0,0,0,0,3.1492080306634307,,,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""Rotary Encoder"": 1, ""DS3231"": 1, ""TM1637"": 1}"
+Final,F021,combined,0.5,0.4,0.4444444444444445,0,0,0,0,0,2.6595829986035824,BH1750; Passive Buzzer; Raspberry Pi Pico,Arduino Uno; DS18B20,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""DS18B20"": 1, ""MicroSD Module"": 1}"
+Final,F022,combined,1.0,1.0,1.0,1,0,0,0,0,2.9284589691087604,,,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""4x4 Keypad"": 1, ""Arduino Leonardo"": 1}"
+Final,F023,combined,1.0,0.75,0.8571428571428571,0,0,0,0,0,2.424250007607043,TTP223,,"{""ESP32 DevKit"": 1, ""Jumper Wires"": 1, ""WS2812B LED Ring"": 1}"
+Final,F024,combined,0.8,0.8,0.8000000000000002,0,0,0,0,0,2.5812919484451413,Raspberry Pi Pico,Arduino Uno,"{""Arduino Uno"": 1, ""Jumper Wires"": 1, ""MicroSD Module"": 1, ""INA219"": 1, ""DS3231"": 1}"
+Final,F025,combined,1.0,1.0,1.0,1,0,0,0,0,3.1259999377653003,,,"{""ESP32 DevKit"": 1, ""MPU6050"": 1, ""SSD1306 OLED"": 1, ""Passive Buzzer"": 1, ""Jumper Wires"": 1}"
+Final,F026,constrained,1.0,1.0,1.0,1,0,0,0,0,3.318249946460128,,,"{""Jumper Wires"": 1, ""Arduino Nano"": 1, ""SHT31"": 1, ""TM1637"": 1}"
+Final,F027,constrained,1.0,1.0,1.0,1,0,0,0,0,3.4894580021500587,,,"{""ESP32-C3 Mini"": 1, ""Jumper Wires"": 1, ""ST7789 TFT"": 1, ""TCS34725"": 1}"
+Final,F028,constrained,1.0,1.0,1.0,1,0,0,0,0,2.8656249633058906,,,"{""SH1106 OLED"": 1, ""Jumper Wires"": 1, ""Arduino Mega 2560"": 1, ""AS5600"": 1}"
+Final,F029,constrained,0.8,1.0,0.888888888888889,0,0,0,0,0,2.760707982815802,,SSD1306 OLED,"{""SSD1306 OLED"": 1, ""Jumper Wires"": 1, ""DS18B20"": 1, ""MicroSD Module"": 1, ""ESP32-S3 DevKitC-1"": 1}"
+Final,F030,constrained,1.0,1.0,1.0,1,0,0,0,0,3.1467080116271973,,,"{""Jumper Wires"": 1, ""Rotary Encoder"": 1, ""Raspberry Pi Pico 2"": 1, ""TM1637"": 1}"
+Final,F031,direct,1.0,1.0,1.0,1,0,0,0,0,0.8737921016290784,,,"{""BMP280"": 1, ""BME280"": 1}"
+Final,F032,direct,1.0,1.0,1.0,1,0,0,0,0,0.757209025323391,,,"{""CD4011"": 1, ""NE555"": 1}"
+Final,F033,direct,1.0,1.0,1.0,1,0,0,0,0,0.9199590422213078,,,"{""PCA9685"": 1, ""MG995"": 1}"
+Final,F034,direct,1.0,1.0,1.0,1,0,0,0,0,0.8919999236240983,,,"{""PCF8574"": 1, ""MCP4725"": 1}"
+Final,F035,direct,1.0,1.0,1.0,1,0,0,0,0,1.0758329881355166,,,"{""HC-05"": 1, ""NEO-6M"": 1}"
+Final,F036,quantity_exclusion,1.0,1.0,1.0,1,1,1,0,0,0.6910830270498991,,,"{""Push Button"": 17}"
+Final,F037,quantity_exclusion,1.0,1.0,1.0,1,2,2,0,0,0.8059579413384199,,,"{""SG90"": 14, ""PCA9685"": 3}"
+Final,F038,quantity_exclusion,1.0,1.0,1.0,1,1,1,1,1,0.7383330957964063,,,"{""RGB LED"": 16}"
+Final,F039,quantity_exclusion,1.0,1.0,1.0,1,1,1,1,1,0.7170409662649035,,,"{""INA226"": 2}"
+Final,F040,quantity_exclusion,1.0,1.0,1.0,1,1,1,1,1,0.7125410484150052,,,"{""Arduino Nano Every"": 5}"
+Final,F041,unsupported,0.0,0.0,0,0,0,0,0,0,2.83762498293072,,ESP32-CAM; Jumper Wires,"{""Jumper Wires"": 1, ""ESP32-CAM"": 1}"
+Final,F042,unsupported,1.0,1.0,1.0,1,0,0,0,0,0.4177079536020756,,,{}
+Final,F043,unsupported,1.0,1.0,1.0,1,0,0,0,0,0.37162494845688343,,,{}
+Final,F044,unsupported,1.0,1.0,1.0,1,0,0,0,0,0.36474992521107197,,,{}
+Final,F045,unsupported,1.0,1.0,1.0,1,0,0,0,0,2.0062080584466457,,,{}
+Final,F046,ambiguous,1.0,1.0,1.0,1,0,0,0,0,2.141791977919638,,,{}
+Final,F047,ambiguous,1.0,1.0,1.0,1,0,0,0,0,2.064000000245869,,,{}
+Final,F048,ambiguous,1.0,1.0,1.0,1,0,0,0,0,5.041416035965085,,,{}
+Final,F049,ambiguous,1.0,1.0,1.0,1,0,0,0,0,2.1875000093132257,,,{}
+Final,F050,ambiguous,1.0,1.0,1.0,1,0,0,0,0,5.822208011522889,,,{}
