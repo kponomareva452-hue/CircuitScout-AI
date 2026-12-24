@@ -7,7 +7,8 @@ from recommendation import recommend_components
 from quantity import add_quantities
 from prices import SYMBOLS, EXAMPLES, unit_cents, shopping_list, shopping_csv
 from matcher import find_projects, ai_recommend_components
-from hybrid import hybrid_recommend, split_request
+from hybrid import hybrid_recommend
+from explanations import show_reasons
 from compatibility import check_compatibility
 from voltage import check_voltage
 
@@ -165,16 +166,11 @@ elif page == "⚡ Project Builder":
         else:
             panel("03", "Recommended components")
 
+            trace = {"reasons": {}}
             if algorithm == "Hybrid AI — Recommended":
-
-                recommendations = hybrid_recommend(project)
-
-                request, excluded = split_request(project)
-
-                with st.expander("How did Hybrid AI choose these parts?"):
-                    st.write("The matcher looks for named parts first. For broader projects it can add parts from a similar design or fall back to keyword rules. It then removes recognised exclusions.")
-                    st.caption("Review the quantities and check the exact modules before buying.")
-
+                recommendations = hybrid_recommend(project, trace=trace)
+                request = trace["request"]
+                excluded = trace["excluded"]
                 if excluded:
 
                     st.info(
@@ -183,9 +179,7 @@ elif page == "⚡ Project Builder":
                     )
 
             elif algorithm == "AI — TF-IDF & Cosine Similarity":
-                recommendations = ai_recommend_components(
-                    project
-                )
+                recommendations = ai_recommend_components(project, trace=trace)
 
                 matches = find_projects(project)
 
@@ -220,8 +214,7 @@ elif page == "⚡ Project Builder":
             else:
 
                 recommendations = recommend_components(
-                    project,
-                    components
+                    project, components, reasons=trace["reasons"]
                 )
 
             if recommendations.empty:
@@ -232,6 +225,8 @@ elif page == "⚡ Project Builder":
                 )
 
             else:
+
+                show_reasons(recommendations, trace)
 
                 quantity_text = (
                     request

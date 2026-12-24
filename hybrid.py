@@ -47,8 +47,11 @@ def split_request(text):
     return " ".join(chunks).strip(), excluded
 
 
-def candidates(text):
+def candidates(text, *, trace=None):
     named = direct_match(text)
+    if trace is not None:
+        for name in named.name:
+            trace["reasons"][name] = ["Named in your request"]
     project = re.search(PROJECT_WORDS, text, re.I)
 
     # A parts list should not trigger a complete project template.
@@ -56,18 +59,25 @@ def candidates(text):
     if not named.empty and (only_parts or not project):
         return named
 
-    suggested = ai_recommend_components(text)
+    suggested = ai_recommend_components(text, trace=trace)
     if suggested.empty:
-        suggested = recommend_components(text, components)
+        suggested = recommend_components(text, components, reasons=trace["reasons"] if trace is not None else None)
 
     # Keep each catalogue ID once, even if both methods found it.
     ids = set(named["id"]) | set(suggested["id"])
     return components[components["id"].isin(ids)].copy()
 
 
-def hybrid_recommend(text):
+def hybrid_recommend(text, *, trace=None):
     request, excluded = split_request(text)
-    parts = candidates(request)
+    parts = candidates(request, trace=trace)
+    if trace is not None:
+        trace["excluded"] = sorted(excluded)
+        trace["request"] = request
+        for name in excluded:
+            trace["reasons"].pop(name, None)
+        if not any("Similar project" in why for why in trace["reasons"].values()):
+            trace.pop("project", None)
     # A project template can reintroduce a rejected part. Filter it here too.
     return parts[~parts["name"].isin(excluded)].copy()
 
@@ -80,3 +90,4 @@ if __name__ == "__main__":
     else:
         result = add_quantities(text, parts)
         print(result[["name", "quantity"]].to_string(index=False))
+

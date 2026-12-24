@@ -38,7 +38,7 @@ def find_projects(text):
 
     return matches.nlargest(3, "similarity")
 
-def ai_recommend_components(text):
+def ai_recommend_components(text, *, trace=None):
 
     matches = find_projects(text)
 
@@ -58,6 +58,11 @@ def ai_recommend_components(text):
         components["id"].isin(ids)
     ]
 
+    if trace is not None:
+        trace["project"] = (int(best_match.project_id), best_match.description,
+                            float(best_match.similarity))
+        for name in recommended.name:
+            trace["reasons"].setdefault(name, []).append("Similar project")
     return recommended
 
 if __name__ == "__main__":

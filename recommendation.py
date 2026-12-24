@@ -1,6 +1,6 @@
 import re
 
-def recommend_components(project, components):
+def recommend_components(project, components, *, reasons=None):
 
     project = project.lower()
 
@@ -34,6 +34,9 @@ def recommend_components(project, components):
         if re.search(r"\b" + re.escape(keyword) + r"\b", project):
 
             recommended.update(parts)
+            if reasons is not None:
+                for name in parts:
+                    reasons.setdefault(name, []).append(f'Keyword rule · “{keyword}”')
 
     result = components[
         components["name"].isin(recommended)
