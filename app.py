@@ -332,6 +332,14 @@ elif page == "⚡ Project Builder":
                 else:
                     st.error(f"Over budget by {symbol}{abs(remaining):.2f}")
                 st.caption(f"Estimated parts in {currency}. Delivery excluded. Check stock and compatibility.")
+                from project_plan import project_plan
+                st.download_button(
+                    "Download printable project plan (HTML)",
+                    project_plan(project, parts, budget, currency, rate, warnings),
+                    file_name="CircuitScout-plan.html", mime="text/html",
+                )
+                st.caption("Open the file in your browser and choose Print → Save as PDF. Includes your project description and inventory for these parts.")
+
 # ---------------- COMPONENT CATALOGUE ----------------
 
 
@@ -365,3 +373,4 @@ elif page == "🧰 My Inventory":
 from inventory_ui import sync_stock
 with stock_slot:
     sync_stock(components)
+
