@@ -56,25 +56,25 @@ def project_form():
         panel("01", "Your idea")
         project = st.text_area("Describe your project",
                                placeholder="I want to build a robotic hand controlled by a wireless glove…",
-                               height=138, key="builder_description")
+                               height=138, key="builder_description", persist_state="session")
         st.caption("Include quantities and any parts to avoid. Try “two SG90 servos without an MG996R”.")
         st.markdown("**Try an example**")
         samples = st.container(horizontal=True, key="samples", gap="small")
         st.caption("Choosing an example replaces the description. You can edit it before analysing.")
     with right.container(key="constraints"):
         panel("02", "Project settings")
-        location = st.text_input("Your city", placeholder="Paris, France")
+        location = st.text_input("Your city", placeholder="Paris, France", key="builder_city", persist_state="session")
         a, b = st.columns([1.25, 1])
-        budget = a.number_input("Maximum budget", min_value=1, value=50)
-        currency = b.selectbox("Currency", ["GBP", "EUR", "USD", "UAH"])
+        budget = a.number_input("Maximum budget", min_value=1, value=50, key="builder_budget", persist_state="session")
+        currency = b.selectbox("Currency", ["GBP", "EUR", "USD", "UAH"], key="builder_currency", persist_state="session")
         rate = 1.0
         if currency != "GBP":
             rate = st.number_input(f"{currency} per 1 GBP · editable example rate",
                                    min_value=0.0001, value=EXAMPLES[currency],
-                                   format="%.4f", step=0.01, key=f"rate_{currency}")
+                                   format="%.4f", step=0.01, key=f"rate_{currency}", persist_state="session")
             st.caption("Example conversion only. Online orders use EUR.")
         st.session_state["catalogue_prices"] = (currency, rate)
-        algorithm = st.selectbox("Recommendation engine", ENGINES)
+        algorithm = st.selectbox("Recommendation engine", ENGINES, key="builder_engine", persist_state="session")
         st.caption({
             ENGINES[0]: "Combines named parts with similar projects and respects explicit exclusions.",
             ENGINES[1]: "Finds similar project descriptions using word overlap.",
