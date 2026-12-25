@@ -80,8 +80,6 @@ def sync_stock(components):
             state.stock_blocked = True
         state.pop("project_parts_base", None)
         state.pop("project_parts", None)
-        state.pop("stock_editor_base", None)
-        state.stock_version = state.get("stock_version",0)+1
         st.rerun()
 
 
@@ -111,10 +109,10 @@ def export_csv(rows):
         index=False).encode("utf-8-sig")
 
 
-def apply_edits(key, ids):
-    for index, edits in st.session_state[key]["edited_rows"].items():
-        if "owned" in edits and edits["owned"] is not None:
-            st.session_state.stock[ids[int(index)]] = int(edits["owned"])
+def save_owned(part_id, key):
+    quantity = st.session_state[key]
+    if quantity is not None:
+        st.session_state.stock[part_id] = int(quantity)
 
 
 def render_editor(rows):
@@ -129,23 +127,32 @@ def render_editor(rows):
         rows = rows[rows.category == group]
     if only_owned:
         rows = rows[rows.owned>0]
-    state = st.session_state
-    ids = tuple(rows.id)
-    if state.get("stock_editor_ids") != ids or "stock_editor_base" not in state:
-        state.stock_editor_ids = ids
-        state.stock_version = state.get("stock_version",0)+1
-        state.stock_editor_base = rows[["name","category","owned"]].reset_index(drop=True)
-    if not ids:
+    if rows.empty:
         st.info("No parts match. Clear your search or turn off Owned only to add parts.")
         return
-    key = f"inventory_grid_{state.stock_version}"
-    st.caption(f"{len(ids)} results · Edit Owned and press Enter. Use 0 to remove a part from stock.")
-    st.data_editor(state.stock_editor_base, key=key, hide_index=True, width="stretch",
-        height=min(388,38+35*len(ids)), disabled=["name","category"],
-        column_config={"name":"Component","category":"Category",
-                       "owned":st.column_config.NumberColumn("Owned",required=True,
-                                                           min_value=0,max_value=999,step=1)},
-        on_change=apply_edits, args=(key,ids))
+
+    size = 10
+    count = len(rows)
+    start = 0
+    if count > size:
+        start = st.selectbox(
+            "Show parts", list(range(0, count, size)),
+            format_func=lambda i: f"{i+1}–{min(i+size, count)} of {count}",
+            key=f"stock_page_{query}_{group}_{only_owned}_{count}",
+        )
+    st.caption(f"{count} {'part' if count == 1 else 'parts'} · Enter the quantity you own. Set it to 0 to remove it.")
+    for row in rows.iloc[start:start+size].itertuples(index=False):
+        detail, amount = st.columns([2, 1], vertical_alignment="center")
+        detail.write(row.name)
+        detail.caption(row.category)
+        # Reconcile browser loads and CSV imports before rendering each widget.
+        key = f"inventory_owned_{row.id}"
+        if st.session_state.get(key) != row.owned:
+            st.session_state[key] = int(row.owned)
+        amount.number_input(
+            f"Owned · {row.name}", min_value=0, max_value=999, step=1,
+            key=key, on_change=save_owned, args=(row.id, key),
+        )
 
 
 def transfer(rows):
@@ -174,7 +181,6 @@ def transfer(rows):
                  hide_index=True)
     if st.button(f"Apply changes to {len(preview)} component types",type="primary"):
         st.session_state.stock.update(updates)
-        st.session_state.pop("stock_editor_base",None)
         st.session_state.upload_id = st.session_state.get("upload_id",0)+1
         st.session_state.stock_imported = len(preview)
         st.rerun()
