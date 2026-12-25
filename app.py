@@ -130,7 +130,6 @@ if page != "🧰 My Inventory":
     st.session_state.pop("stock_editor_base", None)
 if page != "⚡ Project Builder":
     st.session_state.pop("project_parts_base", None)
-    st.session_state.pop("last_request", None)
 
 
 # ---------------- DASHBOARD ----------------
@@ -150,6 +149,7 @@ elif page == "⚡ Project Builder":
     if st.session_state.get("last_request") != request:
         st.session_state.pop("project_parts_base", None)
         st.session_state.pop("project_parts", None)
+        st.session_state.pop("builder_quantities", None)
     if analyse:
         st.session_state["last_request"] = request
     elif st.session_state.get("last_request") != request:
@@ -243,7 +243,15 @@ elif page == "⚡ Project Builder":
                 if "hand" in project.lower():
                     st.caption("The hand example assumes one servo and flex sensor per finger and two boards for a wireless glove.")
                 summary = st.empty()
+                # Rebuild the editor with current inventory after leaving this page.
+                # Only required quantities belong to the project, keyed by catalogue ID.
+                if "project_parts_base" not in st.session_state:
+                    required = st.session_state.get("builder_quantities", {})
+                    suggested["quantity"] = (
+                        suggested["id"].map(required).fillna(suggested["quantity"]).astype(int)
+                    )
                 parts = edit_stock(suggested, "project_parts")
+                st.session_state["builder_quantities"] = dict(zip(parts["id"], parts["quantity"]))
                 warnings = check_compatibility(parts)
                 basket, total, saved = shopping_list(parts, rate)
                 with summary.container():
