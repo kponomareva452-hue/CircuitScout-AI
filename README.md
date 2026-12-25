@@ -40,9 +40,23 @@ Open the local URL printed by Streamlit. On Windows, activate the environment wi
 
 - **Project retrieval** — scikit-learn fits a TF-IDF vocabulary on 25 reference descriptions. Cosine similarity ranks the matches. The top project supplies candidate IDs when the score reaches 0.25. Similarity describes word overlap.
 - **Direct requests** — the hybrid matcher recognises part names and explicit exclusions, combines named items with project suggestions where appropriate and falls back to keyword rules when retrieval finds no usable match.
+- **Intent and requirements** — rules screen out some ambiguous and unsupported requests. Feature matching links requested functions to catalogue parts. Conflict resolution filters competing suggestions when the request specifies a preference.
 - **Planning** — editable quantities, selected compatibility rules, stock subtraction and basket arithmetic run separately. Compatibility warnings cover only the specific cases in the data files. Verify your exact modules and electrical requirements independently.
 
-## What the tests measure
+## Evaluation on 50 synthetic requests
+
+Run `python benchmark_final.py` to score the current checkout using the Hybrid AI path from Project Builder. It writes per-request predictions, missing parts and extras to `benchmark_current_results.csv`. The [original comparison](https://github.com/kponomareva452-hue/CircuitScout-AI/tree/0c82333754bcbc443dd46f1d025e39386f6952cd) preserves the experimental scripts and results.
+
+| Engine | Mean per-request F1 | Exact component sets | Quantities | Exclusions |
+|---|---:|---:|---:|---:|
+| Previous main (561381c) | 77.7% | 21/50 | 4/6 | 3/3 |
+| Integrated hybrid | 83.9% | 29/50 | 6/6 | 3/3 |
+
+F1 balances precision and recall over component names. An empty recommendation for an expected empty set scores 1. Exact sets ignore quantities, which are checked separately. These are synthetic cases. The 15 realistic prompts remained difficult, with F1 falling from 66.7% to 65.4% and only 2 exact sets in either version. Review the editable list before ordering.
+
+Run `python -m unittest test_intent test_requirements test_builder_navigation test_inventory_suppliers` for the engine and customer workflow tests.
+
+## Development checks
 
 Exact matches compare the entire set of returned catalogue IDs with hand-written expectations. These small development sets helped refine the matcher. They do not measure performance on arbitrary new projects, quantity accuracy or electrical safety.
 
