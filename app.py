@@ -126,8 +126,6 @@ def open_online(parts, location, budget, currency):
 page = navigation()
 stock_slot = st.sidebar.container()
 
-if page != "🧰 My Inventory":
-    st.session_state.pop("stock_editor_base", None)
 if page != "⚡ Project Builder":
     st.session_state.pop("project_parts_base", None)
 
