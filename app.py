@@ -5,7 +5,7 @@ import pandas as pd
 from pathlib import Path
 from recommendation import recommend_components
 from quantity import add_quantities
-from prices import SYMBOLS, EXAMPLES, unit_cents, shopping_list, shopping_csv
+from prices import SYMBOLS, EXAMPLES, unit_cents, inventory_breakdown, shopping_list, shopping_csv
 from matcher import find_projects, ai_recommend_components
 from hybrid import hybrid_recommend
 from explanations import show_reasons
@@ -251,7 +251,8 @@ elif page == "⚡ Project Builder":
                 parts = edit_stock(suggested, "project_parts")
                 st.session_state["builder_quantities"] = dict(zip(parts["id"], parts["quantity"]))
                 warnings = check_compatibility(parts)
-                basket, total, saved = shopping_list(parts, rate)
+                lines, total, saved = inventory_breakdown(parts, rate)
+                basket = lines[lines["quantity"] > 0]
                 with summary.container():
                     breakdown(parts, basket, warnings)
 
@@ -301,6 +302,23 @@ elif page == "⚡ Project Builder":
                 col1.metric("Before inventory", f"{symbol}{total + saved:.2f}")
                 col2.metric("Saved", f"{symbol}{saved:.2f}")
                 col3.metric("Parts estimate", f"{symbol}{total:.2f}")
+
+                reused = lines[lines["used"] > 0]
+                if not reused.empty:
+                    with st.expander("How much does each part save?"):
+                        st.caption("Only the parts used for this project count towards savings.")
+                        st.dataframe(
+                            reused[["name", "required", "owned", "used", "saved"]],
+                            hide_index=True,
+                            width="stretch",
+                            column_config={
+                                "name": "Component", "required": "Required",
+                                "owned": "Owned", "used": "Used from stock",
+                                "saved": st.column_config.NumberColumn(
+                                    f"Saved ({currency})", format=symbol + "%.2f"
+                                ),
+                            },
+                        )
 
                 if basket.empty:
                     st.success("You have all the listed parts.")
