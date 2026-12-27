@@ -3,9 +3,10 @@ from scout_ui import navigation, dashboard
 import streamlit as st
 import pandas as pd
 from pathlib import Path
+from html import escape
 from recommendation import recommend_components
 from quantity import add_quantities
-from prices import SYMBOLS, EXAMPLES, unit_cents, shopping_list, shopping_csv
+from prices import SYMBOLS, EXAMPLES, unit_cents, inventory_breakdown, shopping_list, shopping_csv
 from matcher import find_projects, ai_recommend_components
 from hybrid import hybrid_recommend
 from explanations import show_reasons
@@ -32,6 +33,28 @@ components = pd.read_csv(DATA_PATH)
 
 if "stock" not in st.session_state:
     st.session_state.stock = {}
+
+
+def show_savings(reused, currency):
+    """Keep the breakdown visible and wrap each part within narrow screens."""
+    symbol = SYMBOLS[currency]
+    st.markdown("#### Savings by component")
+    st.caption("Only the units used in this project count towards savings.")
+    items = []
+    for part in reused.itertuples(index=False):
+        items.append(f"""
+        <li style="padding:0.6rem 0;border-top:1px solid #8794a555">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.25rem 1rem">
+                <strong style="overflow-wrap:anywhere;min-width:0">{escape(str(part.name))}</strong>
+                <strong>{symbol}{part.saved:.2f} {currency} saved</strong>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.2rem 1rem;font-size:0.9rem">
+                <span>Required {int(part.required)}</span>
+                <span>Owned {int(part.owned)}</span>
+                <span>Used from stock {int(part.used)}</span>
+            </div>
+        </li>""")
+    st.html('<ul style="list-style:none;padding:0;margin:0">' + "".join(items) + "</ul>")
 
 
 def edit_stock(parts, key):
@@ -251,7 +274,8 @@ elif page == "⚡ Project Builder":
                 parts = edit_stock(suggested, "project_parts")
                 st.session_state["builder_quantities"] = dict(zip(parts["id"], parts["quantity"]))
                 warnings = check_compatibility(parts)
-                basket, total, saved = shopping_list(parts, rate)
+                lines, total, saved = inventory_breakdown(parts, rate)
+                basket = lines[lines["quantity"] > 0]
                 with summary.container():
                     breakdown(parts, basket, warnings)
 
@@ -301,6 +325,10 @@ elif page == "⚡ Project Builder":
                 col1.metric("Before inventory", f"{symbol}{total + saved:.2f}")
                 col2.metric("Saved", f"{symbol}{saved:.2f}")
                 col3.metric("Parts estimate", f"{symbol}{total:.2f}")
+
+                reused = lines[lines["used"] > 0]
+                if not reused.empty:
+                    show_savings(reused, currency)
 
                 if basket.empty:
                     st.success("You have all the listed parts.")

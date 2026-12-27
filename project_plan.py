@@ -1,22 +1,19 @@
 """Portable, script-free project summary for printing or saving as PDF."""
 from html import escape
-from prices import SYMBOLS, shopping_list, unit_cents
+from prices import SYMBOLS, inventory_breakdown
 
 
 def project_plan(project, parts, budget, currency, rate, warnings):
-    basket, total, saved = shopping_list(parts, rate)
+    lines, total, saved = inventory_breakdown(parts, rate)
     symbol = SYMBOLS[currency]
     remaining = round(budget - total, 2)
     status = "Remaining" if remaining >= 0 else "Over budget by"
     rows = []
-    for part in parts.itertuples(index=False):
-        need = int(part.quantity)
-        owned = int(part.owned)
-        buy = max(need - owned, 0)
-        price = unit_cents(part.price_gbp, rate)
+    for part in lines.itertuples(index=False):
         rows.append(f"""<tr><th scope="row">{escape(part.name)}</th>
-        <td>{need}</td><td>{owned}</td><td>{buy}</td>
-        <td>{symbol}{price/100:.2f}</td><td>{symbol}{price*buy/100:.2f}</td></tr>""")
+        <td>{int(part.required)}</td><td>{int(part.owned)}</td><td>{int(part.quantity)}</td>
+        <td>{symbol}{part.unit_price:.2f}</td><td>{symbol}{part.subtotal:.2f}</td>
+        <td>{symbol}{part.saved:.2f}</td></tr>""")
     checks = "".join(f"<li>{escape(str(w))}</li>" for w in warnings)
     checks = checks or "<li>No conflicts detected by current rules.</li>"
     return f"""<!doctype html>
@@ -43,9 +40,9 @@ main{{overflow:visible}}tr,li,section{{break-inside:avoid}}}}
 <div>Parts to buy<b>{symbol}{total:.2f}</b></div>
 <div>{status}<b>{symbol}{abs(remaining):.2f}</b></div></section>
 <p>Budget {symbol}{budget:.2f} · {currency} · Delivery excluded</p>
-<h2>Parts checklist · {int(basket.quantity.sum())} units to buy</h2>
+<h2>Parts checklist · {int(lines.quantity.sum())} units to buy</h2>
 <main><table><thead><tr><th>Component</th><th>Required</th><th>Owned</th><th>To buy</th>
-<th>Unit</th><th>Subtotal</th></tr></thead><tbody>{''.join(rows)}</tbody></table></main>
+<th>Unit</th><th>Subtotal</th><th>Saved</th></tr></thead><tbody>{''.join(rows)}</tbody></table></main>
 <h2>Compatibility checks</h2><ul>{checks}</ul>
 <footer>Only selected I²C and signal rules are checked. Verify your wiring and specifications separately.
 The manual voltage calculator is excluded. Catalogue estimates use 1 GBP = {rate:g} {currency}.
