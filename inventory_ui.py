@@ -91,11 +91,20 @@ def read_csv(content, components):
         raise ValueError("The CSV needs two columns in this order — Component,Owned")
     ids = {row.name.casefold():row.id for row in components.itertuples()}
     result = {}
-    for n,row in enumerate(reader,2):
+    for row in reader:
+        n = reader.line_num
         name = (row["Component"] or "").strip().casefold()
         amount = (row["Owned"] or "").strip()
-        if None in row or name not in ids or ids[name] in result:
-            raise ValueError(f"Row {n} has an unknown or duplicate part or extra columns.")
+        if None in row:
+            raise ValueError(f"Row {n} has extra columns. Use only Component and Owned.")
+        if not name:
+            raise ValueError(f"Row {n} is missing a component name.")
+        if name not in ids:
+            raise ValueError(f"Row {n} has an unknown component. Check the catalogue spelling.")
+        if ids[name] in result:
+            raise ValueError(f"Row {n} repeats a component. Keep one row per component.")
+        if not amount:
+            raise ValueError(f"Row {n} is missing the Owned quantity. Enter 0 to 999.")
         if not amount.isdecimal() or len(amount)>3:
             raise ValueError(f"Enter a whole number from 0 to 999 in row {n}.")
         result[ids[name]] = int(amount)
