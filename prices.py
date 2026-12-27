@@ -11,16 +11,24 @@ def unit_cents(price, rate):
         Decimal("1"), rounding=ROUND_HALF_UP))
 
 
-def shopping_list(parts, rate):
+def inventory_breakdown(parts, rate):
+    """Price all required parts, including the ones fully covered by stock."""
     rows = parts.copy()
     cents = rows["price_gbp"].map(lambda p: unit_cents(p, rate))
-    full = int((cents * rows["quantity"]).sum())
-    rows["unit_price"] = cents / 100
-    rows["quantity"] = (rows["quantity"]-rows["owned"]).clip(lower=0)
+    rows["required"] = rows["quantity"]
+    rows["quantity"] = (rows["required"] - rows["owned"]).clip(lower=0)
+    rows["used"] = rows["required"] - rows["quantity"]
     amounts = cents * rows["quantity"]
+    savings = cents * rows["used"]
+    rows["unit_price"] = cents / 100
     rows["subtotal"] = amounts / 100
-    total = int(amounts.sum())
-    return rows[rows["quantity"] > 0], total / 100, (full-total) / 100
+    rows["saved"] = savings / 100
+    return rows, int(amounts.sum()) / 100, int(savings.sum()) / 100
+
+
+def shopping_list(parts, rate):
+    rows, total, saved = inventory_breakdown(parts, rate)
+    return rows[rows["quantity"] > 0], total, saved
 
 
 def shopping_csv(items, currency):
